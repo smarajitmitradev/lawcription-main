@@ -135,6 +135,50 @@
     }
     .lc-footer .ss-go-top a:hover{ background:rgba(201,168,76,0.16) !important; transform:translateY(-3px) !important; }
     .lc-footer .ss-go-top span{ font-size:10px !important; letter-spacing:1.5px !important; text-transform:uppercase !important; color:var(--muted) !important; }
+  
+  /* footer app link  */
+  /* ── App link ── */
+.lc-footer .lc-app{
+  margin-top:28px !important; display:flex !important; justify-content:center !important; width:100% !important;
+}
+.lc-footer .lc-app-link{
+  display:inline-flex !important; align-items:center !important; gap:14px !important;
+  padding:12px 22px 12px 14px !important; max-width:100% !important;
+  background:var(--surface) !important; border:1px solid var(--border2) !important;
+  border-radius:16px !important; box-shadow:0 10px 30px rgba(0,0,0,0.35) !important;
+  transition:all .25s ease !important; text-align:left !important;
+}
+.lc-footer .lc-app-link:hover{
+  border-color:var(--gold) !important; background:var(--surface2) !important;
+  transform:translateY(-3px) !important; box-shadow:0 16px 40px rgba(201,168,76,0.12) !important;
+}
+.lc-footer .lc-app-ico{
+  flex:0 0 auto !important; width:48px !important; height:48px !important; border-radius:12px !important;
+  display:block !important; overflow:hidden !important; background:transparent !important;
+  box-shadow:0 4px 12px rgba(0,0,0,0.4) !important;
+}
+.lc-footer .lc-app-ico img{
+  width:100% !important; height:100% !important; object-fit:cover !important; display:block !important;
+}
+.lc-footer .lc-app-text{ display:flex !important; flex-direction:column !important; line-height:1.3 !important; }
+.lc-footer .lc-app-text small{
+  font-size:10px !important; letter-spacing:2px !important; text-transform:uppercase !important;
+  color:var(--gold) !important; font-weight:700 !important;
+}
+.lc-footer .lc-app-text strong{
+  font-size:15px !important; font-weight:600 !important; color:var(--cream) !important;
+}
+.lc-footer .lc-app-arrow{
+  flex:0 0 auto !important; font-size:18px !important; color:var(--gold) !important;
+  transition:transform .25s ease !important;
+}
+.lc-footer .lc-app-link:hover .lc-app-arrow{ transform:translateX(4px) !important; }
+
+@media (max-width:480px){
+  .lc-footer .lc-app-link{ width:100% !important; justify-content:center !important; }
+  .lc-footer .lc-app-text strong{ font-size:14px !important; }
+}
+  
   </style>
 
   <div class="lc-mesh">
@@ -289,6 +333,19 @@ Content & Suggestions</h6>
         <a href="{{ route('user.about') }}" class="lc-pill">About Us</a>
       </div>
 
+    </div>
+
+    <div class="lc-app">
+      <a href="https://play.google.com/store/apps/details?id=com.lawcription.app" class="lc-app-link" target="_blank" rel="noopener">
+      <span class="lc-app-ico">
+        <img src="https://play-lh.googleusercontent.com/1Qnf9CHg4eLMFfxEG3ggPN6EKZAEoCoBDNTcr1rsh_YRJW-NDTBrryuJDq1CsC9aGLmJRfEPxLBuvLaVJNr4tME=w240-h480-rw" alt="Lawcription App">
+      </span>
+        <span class="lc-app-text">
+          <small>Get the Mobile App</small>
+          <strong>Download Lawcription App</strong>
+        </span>
+        <span class="lc-app-arrow">→</span>
+      </a>
     </div>
 
     <div class="ss-go-top">

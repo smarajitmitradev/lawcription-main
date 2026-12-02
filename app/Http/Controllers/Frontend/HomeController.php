@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
+    // old functionalities --  base url redirect to subscriptiion page
     public function index()
     {
         $user     = Auth::user();
@@ -45,6 +46,8 @@ class HomeController extends Controller
             'planName'
         ));
     }
+
+    // end
 
     public function index_new()
     {
