@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\ProfileController;
 use App\Http\Controllers\Frontend\UserPageController;
 use App\Http\Controllers\AccountDeletionController;
 use App\Http\Controllers\Frontend\ContactController;
+use App\Http\Controllers\Frontend\RazorpayOrderController;
 
 /*
 |--------------------------------------------------------------------------
@@ -56,13 +57,12 @@ Route::get('/subscription/how-it-works', [SubscriptionController::class, 'howItW
 
 
 Route::middleware('auth')->group(function () {
-        Route::post('/create-order', [RazorpayController::class, 'createOrder']);
-        Route::post('/verify-payment', [RazorpayController::class, 'verify']);
+        Route::post('/create-order', [RazorpayOrderController::class, 'createOrder']);
         Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
         Route::post('/avatar/update', [ProfileController::class, 'update_avatr'])->name('avatar.update');
-
+    
         Route::delete('/account/delete', [ProfileController::class, 'deleteAccount'])->name('account.delete');
-});
+    });
 
 
 
@@ -81,11 +81,24 @@ Route::middleware('throttle:5,1')->group(function () {
                 ->name('account-deletion.otp.verify');
 });
 
-// webhook
+// Razorpay
+Route::post('/payment/callback', [RazorpayOrderController::class, 'callback'])
+    ->withoutMiddleware([
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        \App\Http\Middleware\VerifyCsrfToken::class,
+    ]);
 
-// routes/web.php
-Route::post('/payment/callback', [RazorpayController::class, 'callback']);
-Route::post('/razorpay/webhook', [RazorpayController::class, 'webhook'])->name('razorpay.webhook');
+Route::post('/razorpay/webhook', [RazorpayOrderController::class, 'webhook'])->name('razorpay.webhook');
+
+Route::get('/payment/result', function (\Illuminate\Http\Request $request) {
+    $ok = $request->query('status') === 'success';
+
+    return redirect('/subscription')->with(
+        $ok ? 'success' : 'error',
+        $ok ? 'Lifetime access activated! 🎉' : 'Payment could not be verified. Please contact support.'
+    );
+});
 
 Route::get('/about', [UserPageController::class, 'about'])->name('user.about');
 Route::get('/terms', [UserPageController::class, 'terms'])->name('user.terms');

@@ -25,19 +25,6 @@
 </script>
 @endif
 
-@if(session('info'))
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        Swal.fire({
-            title: 'Mandate Registered! ⏳',
-            text: "{{ session('info') }}",
-            icon: 'info',
-            confirmButtonColor: '#2d6b4a',
-        });
-    });
-</script>
-@endif
-
 <div class="subscription-html">
 
   {{-- ══════════════════════════════════════════
@@ -227,263 +214,12 @@
     <div style="max-width:1080px;margin:0 auto;">
 
       <div style="text-align:center;margin-bottom:20px;" class="reveal d1">
-        <span class="tag" style="background:rgba(201,168,76,0.1);color:var(--gold);border:1px solid rgba(201,168,76,0.2);margin-bottom:16px;display:inline-flex;">Subscription Plans</span>
+        <span class="tag" style="background:rgba(201,168,76,0.1);color:var(--gold);border:1px solid rgba(201,168,76,0.2);margin-bottom:16px;display:inline-flex;">Lifetime Access</span>
         <h2 class="serif reveal d2" style="font-size:clamp(2rem,4vw,3rem);font-weight:700;letter-spacing:-1px;line-height:1.15;margin-bottom:14px;">
-          Subscribe longer,<br /><span class="shimmer-text">save substantially.</span>
+          Pay once,<br /><span class="shimmer-text">read for life.</span>
         </h2>
-        <p style="color:var(--muted);font-family:'Cormorant Garamond',serif;font-size:1.1rem;max-width:400px;margin:0 auto 32px;">No hidden charges. Cancel anytime. Full access from day one.</p>
-
-        {{-- ══ ANIMATED GRADIENT BANNER (replaces toggle) ══ --}}
-        <div class="reveal d3" style="margin-bottom:10px;">
-          <div id="savings-banner" class="relative mx-auto overflow-hidden rounded-2xl px-6 py-5 text-center" style="max-width:600px; background-size:300% 300%; animation: gradientShift 6s ease infinite;">
-            {{-- Tailwind animated gradient via inline keyframes --}}
-            <style>
-              @keyframes gradientShift {
-                0% {
-                  background-position: 0% 50%;
-                  background-image: linear-gradient(135deg, #1a3d2b, #2d6b4a, #c9a84c, #3d6b4f);
-                }
-
-                25% {
-                  background-position: 50% 100%;
-                  background-image: linear-gradient(135deg, #c9a84c, #1a3d2b, #3d6b4f, #b8922e);
-                }
-
-                50% {
-                  background-position: 100% 50%;
-                  background-image: linear-gradient(135deg, #3d6b4f, #c9a84c, #1a3d2b, #2d6b4a);
-                }
-
-                75% {
-                  background-position: 50% 0%;
-                  background-image: linear-gradient(135deg, #b8922e, #3d6b4f, #c9a84c, #1a3d2b);
-                }
-
-                100% {
-                  background-position: 0% 50%;
-                  background-image: linear-gradient(135deg, #1a3d2b, #2d6b4a, #c9a84c, #3d6b4f);
-                }
-              }
-
-              @keyframes shimmerPulse {
-
-                0%,
-                100% {
-                  opacity: 1;
-                }
-
-                50% {
-                  opacity: 0.75;
-                }
-              }
-
-              #savings-banner::before {
-                content: '';
-                position: absolute;
-                inset: 0;
-                border-radius: 1rem;
-                border: 1px solid rgba(201, 168, 76, 0.35);
-                pointer-events: none;
-              }
-            </style>
-
-            {{-- Icon row --}}
-            <div class="flex items-center justify-center gap-2 mb-2">
-              <span style="font-size:18px;">⚖️</span>
-              <span style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(242,234,216,0.6);font-family:'DM Sans',sans-serif;">Lawcription Savings</span>
-              <span style="font-size:18px;">📜</span>
-            </div>
-
-            {{-- Main text --}}
-            <p class="serif" style="font-size:clamp(1rem,2.5vw,1.3rem);font-weight:700;color:#f2ead8;line-height:1.4;margin-bottom:6px;animation:shimmerPulse 3s ease-in-out infinite;">
-              Longer commitment, stronger protection — save up to <span style="color:#f5d87a;">25%</span> on annual access.
-            </p>
-
-            {{-- Sub-text --}}
-            <p style="font-size:13px;color:rgba(242,234,216,0.55);font-family:'Cormorant Garamond',serif;font-size:1rem;margin:0;">
-              Choose the plan that fits your practice. Every tier unlocks the full archive from day one.
-            </p>
-
-            {{-- Clickable plan selector pills --}}
-            <style>
-              .plan-pill {
-                cursor: pointer;
-                border-radius: 999px;
-                padding: 7px 18px;
-                font-size: 11px;
-                letter-spacing: 1px;
-                font-family: 'DM Sans', sans-serif;
-                font-weight: 600;
-                transition: all 0.25s ease;
-                border: 1px solid transparent;
-                position: relative;
-                user-select: none;
-              }
-
-              .plan-pill:hover {
-                filter: brightness(1.15);
-                transform: translateY(-1px);
-              }
-
-              /* default (unselected) */
-              .plan-pill.pill-1 {
-                background: rgba(242, 234, 216, 0.06);
-                border-color: rgba(242, 234, 216, 0.15);
-                color: rgba(242, 234, 216, 0.5);
-              }
-
-              .plan-pill.pill-2 {
-                background: rgba(201, 168, 76, 0.07);
-                border-color: rgba(201, 168, 76, 0.2);
-                color: rgba(201, 168, 76, 0.55);
-              }
-
-              .plan-pill.pill-3 {
-                background: rgba(61, 107, 79, 0.07);
-                border-color: rgba(61, 107, 79, 0.2);
-                color: rgba(111, 168, 130, 0.55);
-              }
-
-              /* active (selected) */
-              .plan-pill.pill-1.pill-active {
-                background: rgba(242, 234, 216, 0.13);
-                border-color: rgba(242, 234, 216, 0.45);
-                color: #f2ead8;
-                box-shadow: 0 0 14px rgba(242, 234, 216, 0.08);
-              }
-
-              .plan-pill.pill-2.pill-active {
-                background: rgba(201, 168, 76, 0.18);
-                border-color: rgba(201, 168, 76, 0.55);
-                color: #c9a84c;
-                box-shadow: 0 0 14px rgba(201, 168, 76, 0.15);
-              }
-
-              .plan-pill.pill-3.pill-active {
-                background: rgba(61, 107, 79, 0.18);
-                border-color: rgba(61, 107, 79, 0.55);
-                color: #6fa882;
-                box-shadow: 0 0 14px rgba(61, 107, 79, 0.15);
-              }
-
-              /* card highlight glow */
-              .plan-card.card-highlight {
-                box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.5), 0 20px 60px rgba(0, 0, 0, 0.5) !important;
-                transform: translateY(-6px) scale(1.01);
-                transition: transform 0.3s ease, box-shadow 0.3s ease;
-              }
-
-              .plan-card {
-                transition: transform 0.3s ease, box-shadow 0.3s ease;
-              }
-
-              /* modal style */
-              @keyframes wygPulse {
-                0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.35); }
-                50%      { box-shadow: 0 0 0 9px rgba(201,168,76,0); }
-              }
-            </style>
-
-            <div class="flex items-center justify-center gap-2 mt-4 flex-wrap" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:999px;padding:6px 8px;display:inline-flex;margin:16px auto 0;width:fit-content;">
-              <button class="plan-pill pill-1" id="pill1" onclick="selectPill(1)">
-                📖 1 Month &nbsp;·&nbsp; ₹999
-              </button>
-              <button class="plan-pill pill-2 pill-active" id="pill2" onclick="selectPill(2)">
-                ⭐ 6 Months &nbsp;·&nbsp; 10% off
-              </button>
-              <button class="plan-pill pill-3" id="pill3" onclick="selectPill(3)">
-                💎 1 Year &nbsp;·&nbsp; 25% off
-              </button>
-            </div>
-
-            <script>
-              function selectPill(n) {
-                /* reset all pills */
-                [1, 2, 3].forEach(function(i) {
-                  var p = document.getElementById('pill' + i);
-                  if (p) {
-                    p.classList.remove('pill-active');
-                  }
-                });
-                /* reset all card highlights */
-                document.querySelectorAll('.plan-card').forEach(function(c) {
-                  c.classList.remove('card-highlight');
-                });
-                /* activate chosen pill */
-                var chosen = document.getElementById('pill' + n);
-                if (chosen) {
-                  chosen.classList.add('pill-active');
-                }
-                /* highlight chosen card — cards are 1-indexed in DOM order */
-                var cards = document.querySelectorAll('.plan-card');
-                if (cards[n - 1]) {
-                  cards[n - 1].classList.add('card-highlight');
-                }
-                /* smooth scroll to card on mobile */
-                if (cards[n - 1] && window.innerWidth < 768) {
-                  cards[n - 1].scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'center'
-                  });
-                }
-              }
-              /* highlight card 1 on load */
-              document.addEventListener('DOMContentLoaded', function() {
-                selectPill(2);
-              });
-            </script>
-          </div>
-        </div>
-        {{-- ══ END BANNER ══ --}}
-
+        <p style="color:var(--muted);font-family:'Cormorant Garamond',serif;font-size:1.1rem;max-width:400px;margin:0 auto 32px;">One payment of ₹2,999. No renewals, no auto-debit.</p>
       </div>
-
-      {{-- ══ TEMP TEST CARD — REMOVE AFTER LIVE AUTOPAY TESTING ══ --}}
-      <!-- <div style="margin-top:40px;margin-bottom:-10px;">
-        <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:14px;">
-          <div style="height:1px;width:60px;background:repeating-linear-gradient(90deg,rgba(220,38,38,0.4) 0,rgba(220,38,38,0.4) 6px,transparent 6px,transparent 12px);"></div>
-          <span style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(220,38,38,0.7);font-family:'DM Sans',sans-serif;font-weight:600;">⚠ Dev / Testing Only — Remove Before Production</span>
-          <div style="height:1px;width:60px;background:repeating-linear-gradient(90deg,rgba(220,38,38,0.4) 0,rgba(220,38,38,0.4) 6px,transparent 6px,transparent 12px);"></div>
-        </div>
-
-        <div style="position:relative;border-radius:20px;padding:24px 28px;border:1.5px dashed rgba(220,38,38,0.35);background:rgba(220,38,38,0.04);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;max-width:680px;margin:0 auto;">
-          {{-- Red corner ribbon --}}
-          <div style="position:absolute;top:0;right:0;background:rgba(220,38,38,0.15);border-radius:0 18px 0 12px;padding:4px 12px;font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(220,38,38,0.8);font-family:'DM Sans',sans-serif;">
-            TEMP
-          </div>
-
-          {{-- Left: info --}}
-          <div style="display:flex;align-items:center;gap:16px;">
-            <div style="width:44px;height:44px;border-radius:12px;background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">⚡</div>
-            <div>
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-                <h3 class="serif" style="font-size:1.1rem;font-weight:700;color:var(--cream);margin:0;">7 Day Trial</h3>
-                <span style="background:rgba(220,38,38,0.12);border:1px solid rgba(220,38,38,0.25);border-radius:6px;padding:2px 8px;font-size:10px;font-weight:700;color:rgba(220,38,38,0.8);letter-spacing:1px;">AUTOPAY TEST</span>
-              </div>
-              <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.5;">
-                Tests live recurring charge + webhook flow. <span style="color:rgba(220,38,38,0.6);">Delete this card after confirming autopay works.</span>
-              </p>
-            </div>
-          </div>
-
-          {{-- Right: price + button --}}
-          <div style="display:flex;align-items:center;gap:16px;flex-shrink:0;">
-            <div style="text-align:right;">
-              <div class="serif" style="font-size:1.8rem;font-weight:700;line-height:1;color:var(--cream);">₹1</div>
-              <div style="font-size:11px;color:var(--muted);margin-top:2px;">billed weekly</div>
-            </div>
-            <button
-              id="planTestBtn"
-              style="padding:12px 22px;border-radius:12px;background:rgba(220,38,38,0.12);border:1.5px solid rgba(220,38,38,0.3);cursor:pointer;font-family:'Playfair Display',serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(220,38,38,0.85);transition:background 0.2s;"
-              onmouseover="this.style.background='rgba(220,38,38,0.2)'"
-              onmouseout="this.style.background='rgba(220,38,38,0.12)'"
-            >
-              Test Now →
-            </button>
-          </div>
-        </div>
-      </div> -->
-      {{-- ══ END TEMP TEST CARD ══ --}}
 
       {{-- ══ WHAT YOU GET — opens payment info modal ══ --}}
       <div style="display:flex;justify-content:center;margin:36px 0;">
@@ -503,164 +239,95 @@
 
 
       {{-- ── 3 PLAN CARDS ── --}}
-      <div class="pricing-cards">
+      <div class="pricing-cards mx-auto my-10 w-full max-w-4xl" style="display:block !important;">
+  <div class="rounded-[28px] bg-gradient-to-br from-[#c9a84c]/70 via-[#c9a84c]/10 to-[#6fa882]/50 p-px shadow-2xl shadow-black/50">
+    <div class="grid overflow-hidden rounded-[27px] bg-[#14130f] md:grid-cols-2">
 
-        {{-- Card 1 · 1 MONTH --}}
-        <div class="plan-card reveal d2" style="background:var(--surface);border-radius:24px;padding:36px 30px; margin:40px 0;">
-          <div style="margin-bottom:28px;">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
-              <div>
-                <span class="tag" style="background:rgba(255,255,255,0.04);color:var(--muted);font-size:10px;margin-bottom:10px;">BASIC</span>
-                <h3 class="serif" style="font-size:1.4rem;font-weight:700;margin-top:8px;color:var(--cream);">1 Month</h3>
-              </div>
-              <div style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;font-size:20px;">📖</div>
-            </div>
-            <div style="display:flex;align-items:flex-end;gap:6px;margin-bottom:6px;">
-              <span class="serif" style="font-size:3rem;font-weight:700;line-height:1;color:var(--cream);">₹999</span>
-              <span style="color:var(--muted);font-size:14px;padding-bottom:8px;">/mo</span>
-            </div>
-            <p style="font-size:12px;color:var(--muted);">Billed monthly</p>
-          </div>
-          <div style="height:1px;background:var(--border);margin-bottom:28px;"></div>
-          <ul style="display:flex;flex-direction:column;gap:14px;">
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(255,255,255,0.05);color:#aaa;font-size:11px;">✓</div><span style="font-size:14px;">Full article access</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(255,255,255,0.05);color:#aaa;font-size:11px;">✓</div><span style="font-size:14px;">Daily legal updates</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(255,255,255,0.05);color:#aaa;font-size:11px;">✓</div><span style="font-size:14px;">Ready-to-use tools</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(255,255,255,0.05);color:#aaa;font-size:11px;">✓</div><span style="font-size:14px;">Case laws &amp; search</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(255,255,255,0.05);color:#aaa;font-size:11px;">✓</div><span style="font-size:14px;">Articles, videos &amp; PDFs</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(255,255,255,0.05);color:#aaa;font-size:11px;">✓</div><span style="font-size:14px;">Email support</span>
-            </li>
-            <li class="check-item" >
-              <div class="check-dot" style="background:rgba(255,255,255,0.03);color:#555;font-size:11px;">✓</div><span style="font-size:14px;">Everyday Law</span>
-            </li>
-            <li class="check-item" >
-              <div class="check-dot" style="background:rgba(255,255,255,0.03);color:#555;font-size:11px;">✓</div><span style="font-size:14px;">Knowledge of Telemed</span>
-            </li>
-          </ul>
-          <button id="plan1Btn" class="btn-plain w-full py-4 rounded-2xl serif" style="font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;color:var(--text);width:100%;padding:16px;border-radius:14px;background:transparent;">
-            Start Reading →
-          </button>
+      <!-- Price and button -->
+      <div class="flex flex-col justify-center bg-gradient-to-b from-[#c9a84c]/10 to-transparent p-8 text-center sm:p-10">
+        <span class="mx-auto rounded-full border border-[#c9a84c]/30 bg-[#c9a84c]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.25em] text-[#d9bb62]">
+          Lifetime
+        </span>
+        <h3 class="serif mt-5 text-2xl font-bold text-[#f3ead3]">Lifetime Access</h3>
+
+        <div class="mt-5">
+          <span class="serif text-6xl font-bold leading-none tracking-tight text-[#f3ead3]">₹2,999</span>
         </div>
+        <p class="mt-3 text-sm text-[#a39d8f]">One-time payment · No renewals</p>
 
-        {{-- Card 2 · 3 MONTHS (featured) --}}
-        <div class="plan-card star reveal d3" style="border-radius:24px;padding:36px 30px; margin:40px 0;">
-          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--greenlit));border-radius:24px 24px 0 0;"></div>
-          <div style="position:absolute;top:20px;right:20px;">
-            <span class="tag" style="background:linear-gradient(135deg,var(--gold),var(--greenlit));color:#0A0908;font-size:10px;font-weight:700;">⭐ POPULAR</span>
-          </div>
-          <div style="margin-bottom:28px;margin-top:8px;">
-            <div style="margin-bottom:16px;">
-              <span class="tag" style="background:rgba(201,168,76,0.12);color:var(--gold);font-size:10px;margin-bottom:10px;">PROFESSIONAL</span>
-              <h3 class="serif" style="font-size:1.4rem;font-weight:700;margin-top:8px;color:var(--cream);">6 Months</h3>
-            </div>
-            <div style="display:flex;align-items:flex-end;gap:6px;margin-bottom:6px;">
-              <span class="serif" style="font-size:3rem;font-weight:700;line-height:1;color:var(--cream);">₹899</span>
-              <span style="color:var(--muted);font-size:14px;padding-bottom:8px;">/mo</span>
-              <span style="background:rgba(201,168,76,0.18);color:var(--gold);font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;margin-bottom:8px;letter-spacing:1px;">10% OFF</span>
-            </div>
-            <p style="font-size:12px;color:var(--muted);">₹5,394 billed half-yearly</p>
-          </div>
-          <div style="height:1px;background:rgba(201,168,76,0.18);margin-bottom:28px;"></div>
-          <ul style="display:flex;flex-direction:column;gap:14px;">
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(201,168,76,0.12);color:var(--gold);">✓</div><span style="font-size:14px;">Unlimited article access</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(201,168,76,0.12);color:var(--gold);">✓</div><span style="font-size:14px;">Daily legal updates</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(201,168,76,0.12);color:var(--gold);">✓</div><span style="font-size:14px;">Ready-to-use tools</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(201,168,76,0.12);color:var(--gold);">✓</div><span style="font-size:14px;">Unlimited case laws &amp; search</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(201,168,76,0.12);color:var(--gold);">✓</div><span style="font-size:14px;">Articles, videos &amp; PDFs</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(201,168,76,0.12);color:var(--gold);">✓</div><span style="font-size:14px;">Priority support</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(201,168,76,0.12);color:var(--gold);">✓</div><span style="font-size:14px;">Everyday Law</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(255,255,255,0.03);color:#555;font-size:11px;">✓</div><span style="font-size:14px;">Telemed Knowledge</span>
-            </li>
-          </ul>
-          <div class="btn-glow" style="border-radius:16px;">
-            <button id="plan2Btn" style="width:100%;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--green),var(--green2));border:none;cursor:pointer;font-family:'Playfair Display',serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--cream);position:relative;z-index:1;">
-              Choose Professional ✦
-            </button>
-          </div>
-        </div>
+        <button id="lifetimeBtn" type="button"
+          class="serif mt-8 w-full cursor-pointer rounded-2xl border border-[#c9a84c]/40 bg-gradient-to-r from-[#d9bb62] to-[#b8923a] px-6 py-4 text-sm font-bold uppercase tracking-wider text-[#171409] shadow-lg shadow-[#c9a84c]/20 transition duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-xl hover:shadow-[#c9a84c]/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3ead3] active:translate-y-0">
+          Get Lifetime Access ✦
+        </button>
 
-        {{-- Card 3 · 1 YEAR --}}
-        <div class="plan-card reveal d4" style="background:var(--surface);border-radius:24px;padding:36px 30px; margin:40px 0;">
-          <div style="margin-bottom:28px;">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
-              <div>
-                <span class="tag" style="background:rgba(111,168,130,0.1);color:var(--greenlit);font-size:10px;margin-bottom:10px;">ELITE</span>
-                <h3 class="serif" style="font-size:1.4rem;font-weight:700;margin-top:8px;color:var(--cream);">1 Year</h3>
-              </div>
-              <div style="width:44px;height:44px;border-radius:12px;background:rgba(111,168,130,0.1);display:flex;align-items:center;justify-content:center;font-size:20px;">💎</div>
-            </div>
-            <div style="display:flex;align-items:flex-end;gap:6px;margin-bottom:6px;">
-              <span class="serif" style="font-size:3rem;font-weight:700;line-height:1;color:var(--cream);">₹749</span>
-              <span style="color:var(--muted);font-size:14px;padding-bottom:8px;">/mo</span>
-              <span style="background:rgba(111,168,130,0.12);color:var(--greenlit);font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;margin-bottom:8px;letter-spacing:1px;">25% OFF</span>
-            </div>
-            <p style="font-size:12px;color:var(--muted);">₹8,988 billed annually</p>
-          </div>
-          <div style="height:1px;background:var(--border);margin-bottom:28px;"></div>
-          <ul style="display:flex;flex-direction:column;gap:14px;">
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(111,168,130,0.1);color:var(--greenlit);">✓</div><span style="font-size:14px;">Everything in Professional</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(111,168,130,0.1);color:var(--greenlit);">✓</div><span style="font-size:14px;">Unlimited Legal News</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(111,168,130,0.1);color:var(--greenlit);">✓</div><span style="font-size:14px;">Telemedicine Knowledge</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(111,168,130,0.1);color:var(--greenlit);">✓</div><span style="font-size:14px;">Downloadable PDF archive</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(111,168,130,0.1);color:var(--greenlit);">✓</div><span style="font-size:14px;">Dedicated account manager</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(111,168,130,0.1);color:var(--greenlit);">✓</div><span style="font-size:14px;">Institution group licences</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(111,168,130,0.1);color:var(--greenlit);">✓</div><span style="font-size:14px;">Future updates included</span>
-            </li>
-            <li class="check-item">
-              <div class="check-dot" style="background:rgba(111,168,130,0.1);color:var(--greenlit);">✓</div><span style="font-size:14px;">Priority support</span>
-            </li>
-          </ul>
-          <button id="plan3Btn" class="btn-plain serif" style="font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;color:var(--greenlit);border-color:rgba(111,168,130,0.2);width:100%;padding:16px;border-radius:14px;background:transparent;">
-            Go Elite →
-          </button>
-        </div>
-
+        <p class="mt-4 text-xs text-[#8d877a]">Secure payment via Razorpay</p>
       </div>
+
+      <!-- Features -->
+      <div class="border-t border-white/10 p-8 sm:p-10 md:border-l md:border-t-0">
+        <p class="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-[#8fc7a2]">Everything included</p>
+        <ul class="m-0 list-none space-y-4 p-0">
+          <li class="flex items-center gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6fa882]/15 text-[#8fc7a2]">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10.5l4 4 8-9"/></svg>
+            </span>
+            <span class="text-sm text-[#e8e2d4]">Unlimited article access</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6fa882]/15 text-[#8fc7a2]">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10.5l4 4 8-9"/></svg>
+            </span>
+            <span class="text-sm text-[#e8e2d4]">Daily legal updates</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6fa882]/15 text-[#8fc7a2]">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10.5l4 4 8-9"/></svg>
+            </span>
+            <span class="text-sm text-[#e8e2d4]">Ready-to-use tools</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6fa882]/15 text-[#8fc7a2]">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10.5l4 4 8-9"/></svg>
+            </span>
+            <span class="text-sm text-[#e8e2d4]">Unlimited case laws &amp; search</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6fa882]/15 text-[#8fc7a2]">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10.5l4 4 8-9"/></svg>
+            </span>
+            <span class="text-sm text-[#e8e2d4]">Articles, videos &amp; PDFs</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6fa882]/15 text-[#8fc7a2]">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10.5l4 4 8-9"/></svg>
+            </span>
+            <span class="text-sm text-[#e8e2d4]">Everyday Law</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6fa882]/15 text-[#8fc7a2]">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10.5l4 4 8-9"/></svg>
+            </span>
+            <span class="text-sm text-[#e8e2d4]">Telemedicine Knowledge</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6fa882]/15 text-[#8fc7a2]">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10.5l4 4 8-9"/></svg>
+            </span>
+            <span class="text-sm text-[#e8e2d4]">Priority support</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
 
       {{-- Guarantee banner --}}
       <div class="reveal d5" style="margin-top:32px;padding:20px 30px;background:linear-gradient(135deg,rgba(61,107,79,0.08),rgba(201,168,76,0.05));border:1px solid rgba(201,168,76,0.15);border-radius:16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;text-align:center;">
         <span style="font-size:1.2rem;">⚖️</span>
         <span style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--muted);">
-          <span style="color:var(--cream);font-weight:600;">Join Risk-Free — Access Starts Instantly</span> · Cancel anytime · Secure payment · No hidden fees
+          <span style="color:var(--cream);font-weight:600;">Join Risk-Free — Access Starts Instantly</span> · One-time payment · Secure payment · No hidden fees
         </span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
           <span style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;padding:4px 10px;font-size:11px;color:var(--muted);">💳 Visa</span>
@@ -706,84 +373,6 @@
           <h3 class="serif" style="font-size:1.1rem;font-weight:700;color:var(--cream);">Legal Risk Management.</h3>
         </div>
       </div>
-    </div>
-  </section>
-
-  {{-- ══════════════════════════════════════════
-     COMPARISON TABLE
-  ══════════════════════════════════════════ --}}
-  <section style="padding:80px 24px;max-width:900px;margin:0 auto;position:relative;z-index:2;">
-    <div style="text-align:center;margin-bottom:50px;" class="reveal d1">
-      <h2 class="serif" style="font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;letter-spacing:-1px;margin-bottom:12px;color:var(--cream);">Plan comparison</h2>
-      <p style="color:var(--muted);font-family:'Cormorant Garamond',serif;font-size:1rem;">Every feature, side by side.</p>
-    </div>
-    <div class="table-responsive reveal d2" style="">
-      <table class="pricing-table">
-        <thead>
-          <tr style="background:var(--surface2);">
-            <th style="padding:18px 24px;width:80px; text-align:left;font-family:'Playfair Display',serif;font-weight:700;font-size:13px;color:var(--muted);border-bottom:1px solid var(--border);">Feature</th>
-            <th style="padding:18px 24px;width:80px; text-align:center;font-family:'Playfair Display',serif;font-weight:700;font-size:13px;border-bottom:1px solid var(--border);color:var(--cream);">1 Month</th>
-            <th style="padding:18px 24px;width:80px; text-align:center;font-family:'Playfair Display',serif;font-weight:700;font-size:13px;color:var(--gold);border-bottom:1px solid var(--border);background:rgba(201,168,76,0.05);">6 Months ⭐ Best Value</th>
-            <th style="padding:18px 24px;width:80px; text-align:center;font-family:'Playfair Display',serif;font-weight:700;font-size:13px;color:var(--greenlit);border-bottom:1px solid var(--border);background:rgba(111,168,130,0.05);">1 Year 🏆 Most Popular</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="compare-row" style="border-bottom:1px solid var(--border);">
-            <td style="padding:16px 24px;color:var(--muted);">Price</td>
-            <td style="padding:16px 24px;text-align:center;color:var(--text);">₹999 / month</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(201,168,76,0.03);color:var(--gold);font-weight:600;">₹899 / month</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(111,168,130,0.03);color:var(--greenlit);font-weight:600;">₹749 / month</td>
-          </tr>
-          <tr class="compare-row" style="border-bottom:1px solid var(--border);">
-            <td style="padding:16px 24px;color:var(--muted);">Billing</td>
-            <td style="padding:16px 24px;text-align:center;color:var(--text);">Pay monthly</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(201,168,76,0.03);color:var(--gold);">Pay every 6 months</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(111,168,130,0.03);color:var(--greenlit);">Pay yearly</td>
-          </tr>
-          <tr class="compare-row" style="border-bottom:1px solid var(--border);">
-            <td style="padding:16px 24px;color:var(--muted);">Access to all features</td>
-            <td style="padding:16px 24px;text-align:center;color:var(--text);">✓ Unlimited</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(201,168,76,0.03);color:var(--gold);font-weight:600;">✓ Unlimited</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(111,168,130,0.03);color:var(--greenlit);font-weight:600;">✓ Unlimited</td>
-          </tr>
-          <tr class="compare-row" style="border-bottom:1px solid var(--border);">
-            <td style="padding:16px 24px;color:var(--muted);">Daily legal updates</td>
-            <td style="padding:16px 24px;text-align:center;color:var(--text);">✓</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(201,168,76,0.03);color:var(--gold);">✓</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(111,168,130,0.03);color:var(--greenlit);">✓</td>
-          </tr>
-          <tr class="compare-row" style="border-bottom:1px solid var(--border);">
-            <td style="padding:16px 24px;color:var(--muted);">Ready-to-use tools</td>
-            <td style="padding:16px 24px;text-align:center;color:var(--text);">✓</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(201,168,76,0.03);color:var(--gold);">✓</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(111,168,130,0.03);color:var(--greenlit);">✓</td>
-          </tr>
-          <tr class="compare-row" style="border-bottom:1px solid var(--border);">
-            <td style="padding:16px 24px;color:var(--muted);">Articles, videos & PDFs</td>
-            <td style="padding:16px 24px;text-align:center;color:var(--text);">✓</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(201,168,76,0.03);color:var(--gold);">✓</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(111,168,130,0.03);color:var(--greenlit);">✓</td>
-          </tr>
-          <tr class="compare-row" style="border-bottom:1px solid var(--border);">
-            <td style="padding:16px 24px;color:var(--muted);">Case laws & search</td>
-            <td style="padding:16px 24px;text-align:center;color:var(--text);">✓ Unlimited</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(201,168,76,0.03);color:var(--gold);font-weight:600;">✓ Unlimited</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(111,168,130,0.03);color:var(--greenlit);font-weight:600;">✓ Unlimited</td>
-          </tr>
-          <tr class="compare-row" style="border-bottom:1px solid var(--border);">
-            <td style="padding:16px 24px;color:var(--muted);">Support & future updates</td>
-            <td style="padding:16px 24px;text-align:center;color:var(--text);">✓ Included</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(201,168,76,0.03);color:var(--gold);">✓ Included</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(111,168,130,0.03);color:var(--greenlit);">✓ Included</td>
-          </tr>
-          <tr class="compare-row">
-            <td style="padding:16px 24px;color:var(--muted);">Effective monthly cost</td>
-            <td style="padding:16px 24px;text-align:center;color:var(--text);font-weight:600;">₹999</td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(201,168,76,0.03);color:var(--gold);font-weight:600;">₹899 <span style="font-size:11px;color:var(--muted);">(Save ₹100/mo)</span></td>
-            <td style="padding:16px 24px;text-align:center;background:rgba(111,168,130,0.03);color:var(--greenlit);font-weight:600;">₹749 <span style="font-size:11px;color:var(--muted);">(Save ₹250/mo)</span></td>
-          </tr>
-        </tbody>
-      </table>
     </div>
   </section>
 
@@ -889,18 +478,16 @@
     </div>
     <div style="display:flex;flex-direction:column;gap:12px;" class="reveal d2">
       <details style="background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;">
-        <summary style="padding:20px 24px;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--cream);">Can I cancel anytime? <span style="color:var(--gold);font-size:20px;line-height:1;">+</span></summary>
-        <div style="padding:0 24px 20px;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--muted);line-height:1.7;">Yes! You can cancel anytime directly from your account settings — no forms,
-          no calls, no hassle. Once cancelled, you'll continue to have access until the end of your current billing cycle.
-          Please note that payments already made are non-refundable, so we recommend exploring the platform fully before subscribing.</div>
+        <summary style="padding:20px 24px;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--cream);">Will I be charged again? <span style="color:var(--gold);font-size:20px;line-height:1;">+</span></summary>
+        <div style="padding:0 24px 20px;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--muted);line-height:1.7;">No. You pay ₹2,999 once and nothing renews automatically. Access lasts for as long as Lawcription operates. Payments are non-refundable, so please explore the platform before buying.</div>
       </details>
       <details style="background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;">
         <summary style="padding:20px 24px;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--cream);">Is this legal advice? <span style="color:var(--gold);font-size:20px;line-height:1;">+</span></summary>
         <div style="padding:0 24px 20px;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--muted);line-height:1.7;">Lawcription publishes legal commentary and educational analysis for informational purposes. It does not constitute formal legal advice, and subscription does not create an attorney-client relationship.</div>
       </details>
       <details style="background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;">
-        <summary style="padding:20px 24px;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--cream);">Can I upgrade mid-plan? <span style="color:var(--gold);font-size:20px;line-height:1;">+</span></summary>
-        <div style="padding:0 24px 20px;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--muted);line-height:1.7;">Absolutely. Upgrade instantly and pay only the prorated difference. Your new plan takes effect immediately upon payment.</div>
+        <summary style="padding:20px 24px;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--cream);">Is there anything to upgrade later? <span style="color:var(--gold);font-size:20px;line-height:1;">+</span></summary>
+        <div style="padding:0 24px 20px;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--muted);line-height:1.7;">No. There is only one plan, and it includes full access.</div>
       </details>
       <details style="background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;">
         <summary style="padding:20px 24px;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--cream);">Are articles updated regularly? <span style="color:var(--gold);font-size:20px;line-height:1;">+</span></summary>
@@ -908,7 +495,7 @@
       </details>
       <details style="background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;">
         <summary style="padding:20px 24px;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--cream);">Do you offer institutional or hospital licences? <span style="color:var(--gold);font-size:20px;line-height:1;">+</span></summary>
-        <div style="padding:0 24px 20px;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--muted);line-height:1.7;">Not at the moment — Lawcription currently offers individual subscriptions only.
+        <div style="padding:0 24px 20px;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--muted);line-height:1.7;">Not at the moment — Lawcription currently offers individual access only.
           However, we're actively exploring institutional and group licensing options for the future.
           If you're interested in a hospital-wide or team deployment, feel free to reach out to us — we'd love to hear your requirements
           and keep you updated as these options become available.</div>
@@ -937,7 +524,7 @@
           </button>
         </div> -->
         <button class="btn-plain" style="padding:16px 36px;border-radius:14px;background:transparent;cursor:pointer;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text);">
-          View All Plans ↓
+          View Lifetime Access ↓
         </button>
       </div>
     </div>
@@ -957,228 +544,96 @@
 </script>
 
 <script>
-  /* ── Plan map (matches subscription.js planConfig) ── */
-  var planConfig = {
-    plan1: {
-      plan: '1_month',
-      amount: 999
-    },
-    plan2: {
-      plan: '6_month',
-      amount: 5394
-    },
-    plan3: {
-      plan: '1_year',
-      amount: 8988
-    },
-    planTest: {
-      plan: '7_day',
-      amount: 1
-    },
-    /* TEMP — remove after live autopay test */
-  };
-
-  function checkLoginAndPay(plan, amount) {
+  function checkLoginAndPay() {
     if (!isLoggedIn) {
       Swal.fire({
         title: 'Unlock Premium Access ✨',
-        html: `<p class="text-gray-600">Sign in to continue with your subscription and access exclusive legal content.</p>`,
+        text: 'Sign in to continue.',
         icon: 'warning',
         showCancelButton: true,
         confirmButtonText: 'Sign In',
-        cancelButtonText: 'Cancel',
-        confirmButtonColor: '#8b5cf6',
-        customClass: {
-          popup: 'rounded-3xl'
-        }
+        confirmButtonColor: '#2d6b4a'
       }).then(function(result) {
         if (result.isConfirmed) window.location.href = loginUrl;
       });
       return;
     }
 
-    var hasActivePlan = {{ $isActive ? 'true' : 'false' }};
-    var currentPlan = "{{ $planLabel ?? '' }}";
-    var expiryDate = "{{ ($sub ?? null) ? \Carbon\Carbon::parse($sub->expiry_date)->format('d M Y') : '' }}";
-
-    if (hasActivePlan) {
-      Swal.fire({
-        title: 'You Already Have an Active Plan!',
-        html: `
-          <div style="text-align:center;padding:8px 0;">
-            <div style="display:inline-flex;align-items:center;gap:8px;background:#fef3c7;border:1px solid #fde68a;padding:10px 20px;border-radius:12px;margin-bottom:14px;">
-              <span style="color:#f59e0b;font-size:18px;">👑</span>
-              <span style="font-weight:700;color:#92400e;font-size:15px;">${currentPlan} Plan</span>
-            </div>
-            <p style="color:#6b7280;font-size:14px;margin:0;">Your current plan is active until <strong style="color:#111827;">${expiryDate}</strong>.</p>
-            <p style="color:#9ca3af;font-size:13px;margin:10px 0 0;">You can subscribe to a new plan once your current plan expires.</p>
-          </div>`,
-        icon: 'info',
-        showCancelButton: true,
-        confirmButtonText: '👁 View My Plan',
-        cancelButtonText: 'OK',
-        confirmButtonColor: '#f59e0b',
-        cancelButtonColor: '#6b7280',
-        customClass: {
-          popup: 'rounded-3xl'
-        }
-      }).then(function(result) {
-        if (result.isConfirmed) openPlanModal();
-      });
+    if ({{ $isActive ? 'true' : 'false' }}) {
+      Swal.fire('You Already Have Lifetime Access', 'No further payment is needed.', 'info');
       return;
     }
 
-    payNow(plan, amount);
+    payNow();
   }
 
   $(document).ready(function() {
-    $('#plan1Btn, #plan2Btn, #plan3Btn').css({
-      position: 'relative',
-      'z-index': '99999',
-      'pointer-events': 'auto'
-    });
+    $('#lifetimeBtn').css({ position: 'relative', 'z-index': '99999', 'pointer-events': 'auto' });
 
-    $(document).on('click', '#plan1Btn', function(e) {
+    $(document).on('click', '#lifetimeBtn', function(e) {
       e.preventDefault();
-      checkLoginAndPay(planConfig.plan1.plan, planConfig.plan1.amount);
-    });
-    $(document).on('click', '#plan2Btn', function(e) {
-      e.preventDefault();
-      checkLoginAndPay(planConfig.plan2.plan, planConfig.plan2.amount);
-    });
-    $(document).on('click', '#plan3Btn', function(e) {
-      e.preventDefault();
-      checkLoginAndPay(planConfig.plan3.plan, planConfig.plan3.amount);
-    });
-
-    /* ── TEMP: 1-day autopay test — remove after live testing ── */
-    $(document).on('click', '#planTestBtn', function(e) {
-      e.preventDefault();
-      checkLoginAndPay(planConfig.planTest.plan, planConfig.planTest.amount);
+      checkLoginAndPay();
     });
   });
 
-  function showLoader() {
+  var paymentInProgress = false;
+
+  function payNow() {
+    if (paymentInProgress) return;
+    paymentInProgress = true;
+    $('#lifetimeBtn').prop('disabled', true).css('opacity', '0.6');
+
     Swal.fire({
       title: 'Processing...',
-      html: 'Please wait while we set up your subscription.',
+      html: 'Please wait while we set up your payment.',
       allowOutsideClick: false,
       allowEscapeKey: false,
       showConfirmButton: false,
-      didOpen: function() {
-        Swal.showLoading();
-      }
+      didOpen: function() { Swal.showLoading(); }
     });
-  }
-
-  var paymentInProgress = false;
-
-  function payNow(plan, amount) {
-    if (paymentInProgress) return;
-    paymentInProgress = true;
-
-    $('#plan1Btn, #plan2Btn, #plan3Btn').prop('disabled', true).css('opacity', '0.6');
-
-    showLoader();
 
     $.ajax({
       url: '/create-order',
       type: 'POST',
       dataType: 'json',
-      data: {
-        _token: '{{ csrf_token() }}',
-        plan: plan,
-        amount: amount
-      },
+      data: { _token: '{{ csrf_token() }}' },
       success: function(res) {
         Swal.close();
 
-        if (!res.success || !res.subscription_id) {
+        if (!res.success || !res.order_id) {
           resetPaymentState();
-          Swal.fire('Error', res.message || 'Could not create subscription. Try again.', 'error');
+          Swal.fire('Error', res.message || 'Could not create order. Try again.', 'error');
           return;
         }
 
-
-        var options = {
+        new Razorpay({
           key: res.key,
-          subscription_id: res.subscription_id,
+          order_id: res.order_id,
+          amount: res.amount,
+          currency: 'INR',
           name: 'Lawcription',
-          description: 'Auto-renewing plan — ' + plan,
-          recurring: 1,
-          callback_url: '{{ url("/payment/callback") }}',  // ← add
-          redirect:true,                 // ← add
+          description: 'Lifetime access (one-time payment)',
+          callback_url: '{{ url("/payment/callback") }}',
+          redirect: true,
           prefill: {
-            name: '{{ Auth::check() ? Auth::user()->full_name ?? "" : "" }}',
-            email: '{{ Auth::check() ? Auth::user()->email : "" }}',
-            contact: '{{ Auth::check() ? Auth::user()->mobile_number : "" }}',
+            name: @json(optional(Auth::user())->full_name ?? ''),
+            email: @json(optional(Auth::user())->email ?? ''),
+            contact: @json(optional(Auth::user())->mobile_number ?? '')
           },
-          theme: {
-            color: '#2d6b4a'
-          },
-          handler: function(response) {
-            showLoader();
-            $.ajax({
-              url: '/verify-payment',
-              type: 'POST',
-              dataType: 'json',
-              data: {
-                _token: '{{ csrf_token() }}',
-                plan: plan,
-                amount: amount,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_subscription_id: response.razorpay_subscription_id,
-                razorpay_signature: response.razorpay_signature,
-              },
-              success: function(data) {
-                resetPaymentState();
-                if (data.success) {
-                  Swal.fire({
-                    title: 'Subscription Activated! 🎉',
-                    text: 'Auto-renewal is set up. You are all set!',
-                    icon: 'success',
-                    confirmButtonColor: '#2d6b4a',
-                  }).then(function() {
-                    location.reload();
-                  });
-                } else {
-                  Swal.fire('Error', data.message, 'error');
-                }
-              },
-              error: function() {
-                resetPaymentState();
-                Swal.fire('Error', 'Verification failed. Contact support.', 'error');
-              }
-            });
-          },
-          modal: {
-            ondismiss: function() {
-              resetPaymentState();
-              Swal.close();
-              console.log('Checkout closed');
-            }
-          }
-        };
-
-        var rzp = new Razorpay(options);
-        rzp.on('payment.failed', function(r) {
-          resetPaymentState();
-          Swal.close();
-          Swal.fire('Payment Failed', r.error.description, 'error');
-        });
-        rzp.open();
+          theme: { color: '#2d6b4a' },
+          modal: { ondismiss: resetPaymentState }
+        }).open();
       },
-      error: function() {
+      error: function(xhr) {
         resetPaymentState();
-        Swal.close();
-        Swal.fire('Error', 'Could not reach server. Try again.', 'error');
+        Swal.fire('Error', (xhr.responseJSON && xhr.responseJSON.message) || 'Could not reach server. Try again.', 'error');
       }
     });
   }
 
   function resetPaymentState() {
     paymentInProgress = false;
-    $('#plan1Btn, #plan2Btn, #plan3Btn').prop('disabled', false).css('opacity', '1');
+    $('#lifetimeBtn').prop('disabled', false).css('opacity', '1');
   }
 </script>
 <script>

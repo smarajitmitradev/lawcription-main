@@ -34,6 +34,7 @@ return [
         'key' => env('RAZORPAY_KEY_ID_LIVE'),
         'secret' => env('RAZORPAY_KEY_SECRET_LIVE'),
         'webhook_secret' => env('RAZORPAY_WEBHOOK_SECRET'),
+        'test_user_ids' => env('RAZORPAY_TEST_USER_IDS'),
         'plans'  => [
             '7_day'   => env('RAZORPAY_PLAN_7_DAY'),   // TEMP — remove after live autopay test
             '1_month' => env('RAZORPAY_PLAN_1_MONTH'),
