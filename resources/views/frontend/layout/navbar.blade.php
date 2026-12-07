@@ -54,13 +54,21 @@
                     </a>
                 </li>
 
+                <li>
+                    <a href="{{ route('subscription.index') }}"
+                    onclick="return window.__openSubscribeModal ? window.__openSubscribeModal(event) : true;"
+                    class="!rounded-full !px-3 !py-2 !text-xs !font-semibold !uppercase !tracking-wide
+                        {{ request()->routeIs('subscription.index') ? '!bg-white !text-black' : 'hover:!bg-white/10 hover:!text-white' }}">
+                        Get Started
+                    </a>
+                </li>
+
             </ul>
 
             <div class="header-contact !right-5 flex items-center gap-3">
 
                 <!-- Subscribe Button -->
-                <a href="{{route('subscription.index')}}" class="subscribe-btn subscribe-btn--blink" id="whatYouGetBtn"
-        onclick="return window.__openSubscribeModal ? window.__openSubscribeModal(event) : true;">
+                <a href="{{ route('subscription.index') }}" class="subscribe-btn subscribe-btn--blink" id="whatYouGetBtn">
                     ✨ Subscribe
                 </a>
 

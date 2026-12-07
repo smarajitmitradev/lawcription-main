@@ -291,7 +291,120 @@
         body {
             padding-top: 0px !important;
         }
+
+
+        /* moda poupup */
+        /* Payment prompt modal */
+.home-html .pay-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 4, 3, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+.home-html .pay-overlay.show { display: flex; animation: payFade .35s ease; }
+
+.home-html .pay-modal {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 44px 34px 34px;
+    text-align: center;
+    border-radius: 26px;
+    background: linear-gradient(160deg, var(--surface2), var(--surface));
+    border: 1px solid var(--border2);
+    box-shadow: 0 40px 120px rgba(0,0,0,.7), 0 0 0 1px rgba(201,168,76,.05);
+    overflow: hidden;
+    animation: payPop .5s cubic-bezier(.2,.9,.3,1.2);
+}
+.home-html .pay-modal::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: 50%;
+    width: 320px; height: 320px;
+    transform: translateX(-50%);
+    background: radial-gradient(var(--gold), transparent 70%);
+    opacity: .14;
+    pointer-events: none;
+}
+.home-html .pay-icon {
+    position: relative;
+    width: 68px; height: 68px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    color: var(--gold);
+    background: rgba(201,168,76,.08);
+    border: 1px solid var(--border2);
+}
+.home-html .pay-title {
+    position: relative;
+    font-size: 1.7rem; font-weight: 700;
+    color: var(--cream);
+    letter-spacing: -.5px;
+    margin-bottom: 12px;
+}
+.home-html .pay-text {
+    position: relative;
+    font-size: 1.1rem; line-height: 1.7;
+    color: var(--muted2);
+    margin-bottom: 30px;
+}
+.home-html .pay-actions { position: relative; display: flex; gap: 12px; }
+.home-html .pay-btn {
+    flex: 1;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: .5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all .25s ease;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+.home-html .pay-btn-yes {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #1a1405;
+    border: 1px solid var(--gold);
+    box-shadow: 0 10px 30px rgba(201,168,76,.25);
+}
+.home-html .pay-btn-yes:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(201,168,76,.4); }
+.home-html .pay-btn-no {
+    background: transparent;
+    color: var(--muted2);
+    border: 1px solid var(--border);
+}
+.home-html .pay-btn-no:hover { border-color: var(--muted); color: var(--cream); background: rgba(255,255,255,.03); }
+
+@keyframes payFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes payPop { from { opacity: 0; transform: translateY(24px) scale(.94); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 480px) {
+    .home-html .pay-actions { flex-direction: column-reverse; }
+}
+/* end modal */
     </style>
+
+<div class="pay-overlay" id="payOverlay" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+    <div class="pay-modal">
+        <div class="pay-icon"><i class="fa-solid fa-crown"></i></div>
+        <h2 class="pay-title serif" id="payTitle">Unlock Lawcription&trade; Premium</h2>
+        <p class="pay-text light-serif">
+            Would you like to make a payment and get full access to daily legal updates,
+            compliance tools and expert consultation?
+        </p>
+        <div class="pay-actions">
+            <button type="button" class="pay-btn pay-btn-no" id="payNo">No, thanks</button>
+            <a href="{{ url('/subscription') }}#plans" class="pay-btn pay-btn-yes" id="payYes">Yes, make payment</a>
+        </div>
+    </div>
+</div>
 
     {{-- ══════════════════════════════════════════
      INTRO
@@ -687,6 +800,37 @@
             if (!p) return;
             activateMenu(+p.dataset.idx);
         });
+    })();
+</script>
+<!-- modal script -->
+
+<script>
+    (function () {
+        var overlay = document.getElementById('payOverlay');
+        if (!overlay) return;
+
+        function open() {
+            overlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('payYes').focus();
+        }
+        function close() {
+            overlay.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // Show instantly on page load
+        open();
+
+        // "No" closes the modal
+        document.getElementById('payNo').addEventListener('click', close);
+
+        // Esc also closes it
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') close();
+        });
+
+        // "Yes" is a normal link, so it redirects to the subscription page + section
     })();
 </script>
 
