@@ -388,16 +388,275 @@
 @media (max-width: 480px) {
     .home-html .pay-actions { flex-direction: column-reverse; }
 }
+
+/* Modal logo (Option A) */
+.home-html .pay-logo {
+    position: relative;
+    width: 136px;
+    height: 136px;
+    margin: 0 auto 20px;
+}
+
+.home-html .pay-logo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--gold), var(--greenlit), var(--gold2), var(--green), var(--gold));
+    animation: payRing 6s linear infinite;
+}
+
+.home-html .pay-logo::after {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: radial-gradient(var(--gold), transparent 70%);
+    opacity: .18;
+    z-index: -1;
+}
+
+.home-html .pay-logo-inner {
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 30% 25%, var(--surface2), var(--bg));
+    overflow: hidden;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, .6);
+}
+
+.home-html .pay-logo-inner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    padding: 16px;
+    transform: scale(1) translate(0px, 2px);
+    margin-top: auto;
+}
+
+.home-html .pay-logo-fallback {
+    display: none;
+    font-size: 34px;
+    color: var(--gold);
+    align-items: center;
+    justify-content: center;
+}
+
+.home-html .pay-logo-badge {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #1a1405;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    border: 3px solid var(--surface);
+    box-shadow: 0 6px 16px rgba(201, 168, 76, .45);
+}
+
+.home-html .pay-brand {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.home-html .pay-brand span {
+    flex: 0 1 46px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.home-html .pay-brand span:last-child {
+    background: linear-gradient(270deg, transparent, var(--gold));
+}
+
+.home-html .pay-brand em {
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+@keyframes payRing {
+    to { transform: rotate(360deg); }
+}
 /* end modal */
+
+/* payment button css */
+/* Intro CTA */
+.home-html .intro-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.home-html .cta-premium {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 22px 10px 10px;
+    border-radius: 16px;
+    text-decoration: none;
+    overflow: hidden;
+    color: #1a1405;
+    background: linear-gradient(135deg, var(--gold) 0%, #e6c76a 50%, var(--gold2) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow:
+        0 12px 32px rgba(201, 168, 76, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    transition: transform .3s ease, box-shadow .3s ease;
+    animation: ctaPulse 3s ease-in-out infinite;
+}
+
+/* moving shine */
+.home-html .cta-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg);
+    animation: ctaShine 3.5s ease-in-out infinite;
+}
+
+.home-html .cta-premium:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 18px 44px rgba(201, 168, 76, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.home-html .cta-premium:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.home-html .cta-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--gold);
+    background: linear-gradient(135deg, var(--green2), var(--green));
+    box-shadow: 0 6px 14px rgba(45, 90, 61, 0.45);
+    flex-shrink: 0;
+}
+
+.home-html .cta-label {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    text-align: left;
+}
+
+.home-html .cta-label small {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.home-html .cta-label strong {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.home-html .cta-arrow {
+    font-size: 14px;
+    margin-left: 4px;
+    transition: transform .3s ease;
+}
+
+.home-html .cta-premium:hover .cta-arrow {
+    transform: translateX(6px);
+}
+
+/* Secondary button */
+.home-html .cta-ghost {
+    padding: 15px 24px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    color: var(--cream);
+    border: 1px solid var(--border2);
+    background: rgba(255, 255, 255, 0.02);
+    transition: all .25s ease;
+}
+
+.home-html .cta-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201, 168, 76, 0.08);
+}
+
+@keyframes ctaShine {
+    0%   { left: -80%; }
+    55%, 100% { left: 140%; }
+}
+
+@keyframes ctaPulse {
+    0%, 100% { box-shadow: 0 12px 32px rgba(201, 168, 76, 0.28), inset 0 1px 0 rgba(255,255,255,0.45); }
+    50%      { box-shadow: 0 12px 44px rgba(201, 168, 76, 0.5),  inset 0 1px 0 rgba(255,255,255,0.45); }
+}
+
+@media (max-width: 480px) {
+    .home-html .cta-premium,
+    .home-html .cta-ghost {
+        width: 100%;
+        justify-content: center;
+    }
+}
     </style>
 
 <div class="pay-overlay" id="payOverlay" role="dialog" aria-modal="true" aria-labelledby="payTitle">
     <div class="pay-modal">
-        <div class="pay-icon"><i class="fa-solid fa-crown"></i></div>
-        <h2 class="pay-title serif" id="payTitle">Unlock Lawcription&trade; Premium</h2>
+
+        <div class="pay-logo">
+            <div class="pay-logo-inner">
+                <img src="{{ asset('frontend/images/logo-1.svg') }}"
+                     alt="Lawcription"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <i class="fa-solid fa-scale-balanced pay-logo-fallback"></i>
+            </div>
+            <span class="pay-logo-badge"><i class="fa-solid fa-crown"></i></span>
+        </div>
+
+        <div class="pay-brand">
+            <span></span>
+            <em>Lawcription&trade; Premium</em>
+            <span></span>
+        </div>
+
+        <h2 class="pay-title serif" id="payTitle">Unlock the Complete App</h2>
         <p class="pay-text light-serif">
-            Would you like to make a payment and get full access to daily legal updates,
-            compliance tools and expert consultation?
+            Protect your practice with essential medico-legal knowledge, practical tools, timely
+            legal updates and expert guidance — an all-in-one app designed for healthcare professionals.
         </p>
         <div class="pay-actions">
             <button type="button" class="pay-btn pay-btn-no" id="payNo">No, thanks</button>
@@ -432,6 +691,22 @@
                         real-time legal updates, practical guidance, and compliance tools for safer
                         medical practice.
                     </p>
+
+                    <!-- CTA buttons -->
+                    <div class="intro-cta">
+                        <a href="{{ url('/subscription') }}#plans" class="cta-premium">
+                            <span class="cta-icon"><i class="fa-solid fa-crown"></i></span>
+                            <span class="cta-label">
+                                <small>Go Premium</small>
+                                <strong>Get Subscription</strong>
+                            </span>
+                            <i class="fa-solid fa-arrow-right cta-arrow"></i>
+                        </a>
+
+                        <a href="#menu" class="cta-ghost smoothscroll">
+                            Explore Features
+                        </a>
+                    </div>
 
                     <ul class="intro-block-content__social mt-8 flex gap-3 list-none p-0">
                         <li><a href="https://www.facebook.com/" class="social-ico"><i class="fa-brands fa-facebook-f"></i></a></li>
