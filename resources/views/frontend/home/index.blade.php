@@ -1036,8 +1036,8 @@
                         badge: 'Practical Guide'
                     },
                     {
-                        name: 'Expert Consultation Credits',
-                        desc: 'Direct access to a medico-legal expert when a real situation calls for a second opinion, not just general reading.',
+                        name: 'Medico-Legal Crisis Management',
+                        desc: 'Know how to handle patient complaints, negligence allegations, police enquiries, legal notices and workplace violence with clarity and confidence.',
                         badge: 'Included in Elite'
                     }
                 ]
