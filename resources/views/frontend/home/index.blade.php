@@ -632,6 +632,36 @@
         justify-content: center;
     }
 }
+
+.intro-cta .cta-premium .cta-label small {
+    color: #12372a !important;
+    opacity: 1 !important;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: none !important;
+}
+
+.intro-cta .cta-premium .cta-label strong {
+    color: #0b241b !important;
+    opacity: 1 !important;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-shadow: none !important;
+}
+.intro-cta .cta-premium .cta-icon {
+    background: #0a3d2a !important;
+    border: 1px solid #06281b;
+    box-shadow: 0 4px 10px rgba(6, 40, 27, 0.35);
+    opacity: 1 !important;
+}
+
+.intro-cta .cta-premium .cta-icon i {
+    color: #ffb300 !important;
+    opacity: 1 !important;
+}
     </style>
 
 <div class="pay-overlay" id="payOverlay" role="dialog" aria-modal="true" aria-labelledby="payTitle">
@@ -709,9 +739,9 @@
                     </div>
 
                     <ul class="intro-block-content__social mt-8 flex gap-3 list-none p-0">
-                        <li><a href="https://www.facebook.com/" class="social-ico"><i class="fa-brands fa-facebook-f"></i></a></li>
+                        <li><a href="https://www.facebook.com/share/18mwnRfGKA/" class="social-ico"><i class="fa-brands fa-facebook-f"></i></a></li>
                         <li><a href="https://www.instagram.com/?hl=en" class="social-ico"><i class="fa-brands fa-instagram"></i></a></li>
-                        <li><a href="https://www.linkedin.com/home?originalSubdomain=in" class="social-ico"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                        <li><a href="https://youtube.com/@lawcription?si=Aun5hYcxtEff-GGc" class="social-ico" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></li>
                         <li><a href="https://x.com/?lang=en" class="social-ico"><i class="fa-brands fa-twitter"></i></a></li>
                     </ul>
                 </div>

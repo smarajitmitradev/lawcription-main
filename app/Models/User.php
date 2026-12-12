@@ -37,6 +37,7 @@ class User extends Authenticatable
         'delete_reason',  // ← existing
         'subscription_expiry',
         'current_plan',
+        'state_id',
     ];
 
     protected $hidden = [
@@ -71,5 +72,10 @@ class User extends Authenticatable
     public function profileCompleted()
     {
         return (bool) $this->is_profile_complete;
+    }
+
+    public function state()
+    {
+        return $this->belongsTo(State::class);
     }
 }
