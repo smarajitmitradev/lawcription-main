@@ -605,6 +605,7 @@
     </div>
 </div>
 
+
 {{-- ===== Fullscreen Lightbox (click any screenshot to view full size) ===== --}}
 <div id="lcLightbox" class="lc-lightbox" tabindex="-1"
      onclick="this.classList.remove('is-open');document.body.style.overflow='';"
