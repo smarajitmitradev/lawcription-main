@@ -620,3 +620,4 @@
     <img id="lcLightboxImg" src="" alt="" class="lc-lightbox-img" onclick="event.stopPropagation()">
     <p id="lcLightboxCaption" class="lc-lightbox-caption"></p>
 </div>
+
