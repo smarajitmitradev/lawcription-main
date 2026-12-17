@@ -16,7 +16,8 @@ class ProfileController extends Controller
             'last_name'    => 'required|string|max:100',
             'email'        => 'required|email|unique:users,email,' . Auth::id(),
             'img'          => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'user_type' => 'nullable|in:doctor,nurse,pharmacist,lab_technician,medical_student,healthcare_worker,hospital_admin,clinic_owner,other',
+            'user_type' => 'nullable|in:doctor,nurse,pharmacist,lab_technician,medical_student,healthcare_worker,hospital_admin,clinic_owner,lawyer,other',
+            'state_id'  => 'nullable|integer|exists:states,id',
         ]);
 
         $user = Auth::user();
@@ -37,6 +38,7 @@ class ProfileController extends Controller
         $user->full_name   = $request->first_name . ' ' . $request->last_name;
         $user->email       = $request->email;
         $user->user_type    = $request->user_type;
+        $user->state_id = $request->input('state_id') ?: null;
         $user->save();
 
         return response()->json([

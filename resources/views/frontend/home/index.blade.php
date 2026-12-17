@@ -291,7 +291,409 @@
         body {
             padding-top: 0px !important;
         }
+
+
+        /* moda poupup */
+        /* Payment prompt modal */
+.home-html .pay-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 4, 3, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+.home-html .pay-overlay.show { display: flex; animation: payFade .35s ease; }
+
+.home-html .pay-modal {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 44px 34px 34px;
+    text-align: center;
+    border-radius: 26px;
+    background: linear-gradient(160deg, var(--surface2), var(--surface));
+    border: 1px solid var(--border2);
+    box-shadow: 0 40px 120px rgba(0,0,0,.7), 0 0 0 1px rgba(201,168,76,.05);
+    overflow: hidden;
+    animation: payPop .5s cubic-bezier(.2,.9,.3,1.2);
+}
+.home-html .pay-modal::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: 50%;
+    width: 320px; height: 320px;
+    transform: translateX(-50%);
+    background: radial-gradient(var(--gold), transparent 70%);
+    opacity: .14;
+    pointer-events: none;
+}
+.home-html .pay-icon {
+    position: relative;
+    width: 68px; height: 68px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    color: var(--gold);
+    background: rgba(201,168,76,.08);
+    border: 1px solid var(--border2);
+}
+.home-html .pay-title {
+    position: relative;
+    font-size: 1.7rem; font-weight: 700;
+    color: var(--cream);
+    letter-spacing: -.5px;
+    margin-bottom: 12px;
+}
+.home-html .pay-text {
+    position: relative;
+    font-size: 1.1rem; line-height: 1.7;
+    color: var(--muted2);
+    margin-bottom: 30px;
+}
+.home-html .pay-actions { position: relative; display: flex; gap: 12px; }
+.home-html .pay-btn {
+    flex: 1;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: .5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all .25s ease;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+.home-html .pay-btn-yes {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #1a1405;
+    border: 1px solid var(--gold);
+    box-shadow: 0 10px 30px rgba(201,168,76,.25);
+}
+.home-html .pay-btn-yes:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(201,168,76,.4); }
+.home-html .pay-btn-no {
+    background: transparent;
+    color: var(--muted2);
+    border: 1px solid var(--border);
+}
+.home-html .pay-btn-no:hover { border-color: var(--muted); color: var(--cream); background: rgba(255,255,255,.03); }
+
+@keyframes payFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes payPop { from { opacity: 0; transform: translateY(24px) scale(.94); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 480px) {
+    .home-html .pay-actions { flex-direction: column-reverse; }
+}
+
+/* Modal logo (Option A) */
+.home-html .pay-logo {
+    position: relative;
+    width: 136px;
+    height: 136px;
+    margin: 0 auto 20px;
+}
+
+.home-html .pay-logo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--gold), var(--greenlit), var(--gold2), var(--green), var(--gold));
+    animation: payRing 6s linear infinite;
+}
+
+.home-html .pay-logo::after {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: radial-gradient(var(--gold), transparent 70%);
+    opacity: .18;
+    z-index: -1;
+}
+
+.home-html .pay-logo-inner {
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 30% 25%, var(--surface2), var(--bg));
+    overflow: hidden;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, .6);
+}
+
+.home-html .pay-logo-inner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    padding: 16px;
+    transform: scale(1) translate(0px, 2px);
+    margin-top: auto;
+}
+
+.home-html .pay-logo-fallback {
+    display: none;
+    font-size: 34px;
+    color: var(--gold);
+    align-items: center;
+    justify-content: center;
+}
+
+.home-html .pay-logo-badge {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #1a1405;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    border: 3px solid var(--surface);
+    box-shadow: 0 6px 16px rgba(201, 168, 76, .45);
+}
+
+.home-html .pay-brand {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.home-html .pay-brand span {
+    flex: 0 1 46px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.home-html .pay-brand span:last-child {
+    background: linear-gradient(270deg, transparent, var(--gold));
+}
+
+.home-html .pay-brand em {
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+@keyframes payRing {
+    to { transform: rotate(360deg); }
+}
+/* end modal */
+
+/* payment button css */
+/* Intro CTA */
+.home-html .intro-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.home-html .cta-premium {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 22px 10px 10px;
+    border-radius: 16px;
+    text-decoration: none;
+    overflow: hidden;
+    color: #1a1405;
+    background: linear-gradient(135deg, var(--gold) 0%, #e6c76a 50%, var(--gold2) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow:
+        0 12px 32px rgba(201, 168, 76, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    transition: transform .3s ease, box-shadow .3s ease;
+    animation: ctaPulse 3s ease-in-out infinite;
+}
+
+/* moving shine */
+.home-html .cta-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg);
+    animation: ctaShine 3.5s ease-in-out infinite;
+}
+
+.home-html .cta-premium:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 18px 44px rgba(201, 168, 76, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.home-html .cta-premium:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.home-html .cta-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--gold);
+    background: linear-gradient(135deg, var(--green2), var(--green));
+    box-shadow: 0 6px 14px rgba(45, 90, 61, 0.45);
+    flex-shrink: 0;
+}
+
+.home-html .cta-label {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    text-align: left;
+}
+
+.home-html .cta-label small {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.home-html .cta-label strong {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.home-html .cta-arrow {
+    font-size: 14px;
+    margin-left: 4px;
+    transition: transform .3s ease;
+}
+
+.home-html .cta-premium:hover .cta-arrow {
+    transform: translateX(6px);
+}
+
+/* Secondary button */
+.home-html .cta-ghost {
+    padding: 15px 24px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    color: var(--cream);
+    border: 1px solid var(--border2);
+    background: rgba(255, 255, 255, 0.02);
+    transition: all .25s ease;
+}
+
+.home-html .cta-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201, 168, 76, 0.08);
+}
+
+@keyframes ctaShine {
+    0%   { left: -80%; }
+    55%, 100% { left: 140%; }
+}
+
+@keyframes ctaPulse {
+    0%, 100% { box-shadow: 0 12px 32px rgba(201, 168, 76, 0.28), inset 0 1px 0 rgba(255,255,255,0.45); }
+    50%      { box-shadow: 0 12px 44px rgba(201, 168, 76, 0.5),  inset 0 1px 0 rgba(255,255,255,0.45); }
+}
+
+@media (max-width: 480px) {
+    .home-html .cta-premium,
+    .home-html .cta-ghost {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+.intro-cta .cta-premium .cta-label small {
+    color: #12372a !important;
+    opacity: 1 !important;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: none !important;
+}
+
+.intro-cta .cta-premium .cta-label strong {
+    color: #0b241b !important;
+    opacity: 1 !important;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-shadow: none !important;
+}
+.intro-cta .cta-premium .cta-icon {
+    background: #0a3d2a !important;
+    border: 1px solid #06281b;
+    box-shadow: 0 4px 10px rgba(6, 40, 27, 0.35);
+    opacity: 1 !important;
+}
+
+.intro-cta .cta-premium .cta-icon i {
+    color: #ffb300 !important;
+    opacity: 1 !important;
+}
     </style>
+
+<div class="pay-overlay" id="payOverlay" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+    <div class="pay-modal">
+
+        <div class="pay-logo">
+            <div class="pay-logo-inner">
+                <img src="{{ asset('frontend/images/logo-1.svg') }}"
+                     alt="Lawcription"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <i class="fa-solid fa-scale-balanced pay-logo-fallback"></i>
+            </div>
+            <span class="pay-logo-badge"><i class="fa-solid fa-crown"></i></span>
+        </div>
+
+        <div class="pay-brand">
+            <span></span>
+            <em>Lawcription&trade; Premium</em>
+            <span></span>
+        </div>
+
+        <h2 class="pay-title serif" id="payTitle">Unlock the Complete App</h2>
+        <p class="pay-text light-serif">
+            Protect your practice with essential medico-legal knowledge, practical tools, timely
+            legal updates and expert guidance — an all-in-one app designed for healthcare professionals.
+        </p>
+        <div class="pay-actions">
+            <button type="button" class="pay-btn pay-btn-no" id="payNo">No, thanks</button>
+            <a href="{{ url('/subscription') }}#plans" class="pay-btn pay-btn-yes" id="payYes">Yes, make payment</a>
+        </div>
+    </div>
+</div>
 
     {{-- ══════════════════════════════════════════
      INTRO
@@ -320,10 +722,26 @@
                         medical practice.
                     </p>
 
+                    <!-- CTA buttons -->
+                    <div class="intro-cta">
+                        <a href="{{ url('/subscription') }}#plans" class="cta-premium">
+                            <span class="cta-icon"><i class="fa-solid fa-crown"></i></span>
+                            <span class="cta-label">
+                                <small>Go Premium</small>
+                                <strong>Get Subscription</strong>
+                            </span>
+                            <i class="fa-solid fa-arrow-right cta-arrow"></i>
+                        </a>
+
+                        <a href="#menu" class="cta-ghost smoothscroll">
+                            Explore Features
+                        </a>
+                    </div>
+
                     <ul class="intro-block-content__social mt-8 flex gap-3 list-none p-0">
-                        <li><a href="https://www.facebook.com/" class="social-ico"><i class="fa-brands fa-facebook-f"></i></a></li>
+                        <li><a href="https://www.facebook.com/share/18mwnRfGKA/" class="social-ico"><i class="fa-brands fa-facebook-f"></i></a></li>
                         <li><a href="https://www.instagram.com/?hl=en" class="social-ico"><i class="fa-brands fa-instagram"></i></a></li>
-                        <li><a href="https://www.linkedin.com/home?originalSubdomain=in" class="social-ico"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                        <li><a href="https://youtube.com/@lawcription?si=Aun5hYcxtEff-GGc" class="social-ico" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></li>
                         <li><a href="https://x.com/?lang=en" class="social-ico"><i class="fa-brands fa-twitter"></i></a></li>
                     </ul>
                 </div>
@@ -618,8 +1036,8 @@
                         badge: 'Practical Guide'
                     },
                     {
-                        name: 'Expert Consultation Credits',
-                        desc: 'Direct access to a medico-legal expert when a real situation calls for a second opinion, not just general reading.',
+                        name: 'Medico-Legal Crisis Management',
+                        desc: 'Know how to handle patient complaints, negligence allegations, police enquiries, legal notices and workplace violence with clarity and confidence.',
                         badge: 'Included in Elite'
                     }
                 ]
@@ -687,6 +1105,37 @@
             if (!p) return;
             activateMenu(+p.dataset.idx);
         });
+    })();
+</script>
+<!-- modal script -->
+
+<script>
+    (function () {
+        var overlay = document.getElementById('payOverlay');
+        if (!overlay) return;
+
+        function open() {
+            overlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('payYes').focus();
+        }
+        function close() {
+            overlay.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // Show instantly on page load
+        open();
+
+        // "No" closes the modal
+        document.getElementById('payNo').addEventListener('click', close);
+
+        // Esc also closes it
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') close();
+        });
+
+        // "Yes" is a normal link, so it redirects to the subscription page + section
     })();
 </script>
 

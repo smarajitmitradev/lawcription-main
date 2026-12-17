@@ -313,7 +313,7 @@
         '<div style="position:absolute;bottom:16px;left:24px;right:24px;display:flex;align-items:center;gap:12px;">' +
           '<span style="width:48px;height:48px;border-radius:12px;background:rgba(201,168,76,0.16);border:1px solid rgba(201,168,76,0.35);display:flex;align-items:center;justify-content:center;font-size:22px;">'+s.icon+'</span>' +
           '<div>' +
-            '<div style="font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);">Case File No. '+num+'</div>' +
+            '<div style="font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);">Module No. '+num+'</div>' +
             '<div class="serif" style="font-size:1.5rem;font-weight:700;color:var(--cream);">'+s.title+'</div>' +
           '</div>' +
         '</div>' +

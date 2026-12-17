@@ -54,13 +54,21 @@
                     </a>
                 </li>
 
+                <li>
+                    <a href="{{ route('subscription.index') }}"
+                    onclick="return window.__openSubscribeModal ? window.__openSubscribeModal(event) : true;"
+                    class="!rounded-full !px-3 !py-2 !text-xs !font-semibold !uppercase !tracking-wide
+                        {{ request()->routeIs('subscription.index') ? '!bg-white !text-black' : 'hover:!bg-white/10 hover:!text-white' }}">
+                        Get Started
+                    </a>
+                </li>
+
             </ul>
 
             <div class="header-contact !right-5 flex items-center gap-3">
 
                 <!-- Subscribe Button -->
-                <a href="{{route('subscription.index')}}" class="subscribe-btn subscribe-btn--blink" id="whatYouGetBtn"
-        onclick="return window.__openSubscribeModal ? window.__openSubscribeModal(event) : true;">
+                <a href="{{ route('subscription.index') }}" class="subscribe-btn subscribe-btn--blink" id="whatYouGetBtn">
                     ✨ Subscribe
                 </a>
 
@@ -284,9 +292,28 @@
                         <option value="healthcare_worker" {{ Auth::user()->user_type == 'healthcare_worker'? 'selected' : '' }}>Healthcare Worker</option>
                         <option value="hospital_admin" {{ Auth::user()->user_type == 'hospital_admin'   ? 'selected' : '' }}>Hospital Admin</option>
                         <option value="clinic_owner" {{ Auth::user()->user_type == 'clinic_owner'     ? 'selected' : '' }}>Clinic Owner</option>
+                        <option value="lawyer" {{ Auth::user()->user_type == 'lawyer' ? 'selected' : '' }}>Lawyer</option>
                         <option value="other" {{ Auth::user()->user_type == 'other'            ? 'selected' : '' }}>Other</option>
                     </select>
                     <button type="button" onclick="enableEditSelect()" class="edit-btn">
+                        <i class="fas fa-pen"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- State -->
+            <div>
+                <label class="profile-label">State</label>
+                <div class="profile-field-wrap">
+                    <select id="stateId" name="state_id" class="profile-input" disabled
+                            style="padding:0 42px 0 14px; cursor:default; appearance:none; -webkit-appearance:none;">
+                        <option value="">Choose your state</option>
+                        @foreach(\App\Models\State::active()->orderBy('name')->get() as $state)
+                            <option value="{{ $state->id }}" {{ Auth::user()->state_id == $state->id ? 'selected' : '' }}>
+                                {{ $state->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <button type="button" onclick="enableEditSelect('stateId')" class="edit-btn">
                         <i class="fas fa-pen"></i>
                     </button>
                 </div>
@@ -440,14 +467,14 @@
 </style>
 
 <script>
-    function enableEditSelect() {
-        const sel = document.getElementById('userType');
+    function enableEditSelect(id = 'userType') {
+        const sel = document.getElementById(id);
         sel.disabled = false;
         sel.style.cursor = 'pointer';
         sel.style.borderColor = '#6366f1';
         sel.style.boxShadow = '0 0 0 3px rgba(99,102,241,.12)';
         sel.style.background = '#fff';
-        // swap pen for chevron once unlocked
+
         const btn = sel.nextElementSibling;
         btn.innerHTML = '<i class="fas fa-chevron-down" style="font-size:11px;"></i>';
         btn.style.pointerEvents = 'none';
@@ -508,6 +535,7 @@
         formData.append('last_name', document.getElementById('lastName').value);
         formData.append('email', document.getElementById('profileEmail').value);
         formData.append('user_type', document.getElementById('userType').value);
+        formData.append('state_id', document.getElementById('stateId').value);
 
         const imgFile = document.getElementById('imgInput').files[0];
         if (imgFile) formData.append('img', imgFile);

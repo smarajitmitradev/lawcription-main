@@ -237,6 +237,20 @@
         background: rgba(255,255,255,0.14);
         transform: rotate(90deg);
     }
+
+    /* ---- Stage 4: five steps (2 cols on mobile, 3 + 2 on desktop) ---- */
+    .lc-grid-5 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+    .lc-grid-5 > :last-child { grid-column: span 2; }
+    @media (min-width: 640px) {
+        .lc-grid-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .lc-grid-5 > * { grid-column: span 2; }
+        .lc-grid-5 > :nth-child(4),
+        .lc-grid-5 > :nth-child(5) { grid-column: span 3; }
+    }
 </style>
 
 <div id="subscriptionModalOverlay" class="lc-modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -272,14 +286,14 @@
                     <span class="lc-stage-num">1</span>
                     <div>
                         <p class="lc-stage-title">Login</p>
-                        <p class="lc-stage-sub">Sign in securely to start your subscription journey</p>
+                        <p class="lc-stage-sub">Sign in securely to start your Lifetime Access purchase</p>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="lc-substep rounded-xl p-3">
                         <div class="lc-shot-frame w-full h-44 rounded-lg overflow-hidden">
-                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/Screenshot_20260823-181155_Chrome.png') }}" alt="Unlock premium access, sign in prompt" class="h-full w-full object-cover object-top">
+                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/onetime-1a-signin-prompt.jpg') }}" alt="Unlock premium access, sign in prompt" class="h-full w-full object-cover" style="object-position:50% 37%;">
                             <span class="lc-zoom-hint"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zM11 8v6M8 11h6"/></svg></span>
                         </div>
                         <p class="lc-mini-badge mt-2 uppercase">Sign-in prompt</p>
@@ -336,26 +350,26 @@
                     <span class="lc-stage-num">3</span>
                     <div>
                         <p class="lc-stage-title">Plan Selection</p>
-                        <p class="lc-stage-sub">Compare tiers and pick what fits your needs</p>
+                        <p class="lc-stage-sub">One lifetime plan — pay once, no renewals</p>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="lc-substep rounded-xl p-3">
                         <div class="lc-shot-frame w-full h-44 rounded-lg overflow-hidden">
-                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/Screenshot_20260823-181148_Chrome.png') }}" alt="Basic plan pricing card" class="h-full w-full object-cover object-top">
+                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/onetime-3a-unlock-app.jpg') }}" alt="Unlock the complete app prompt" class="h-full w-full object-cover" style="object-position:50% 47%;">
                             <span class="lc-zoom-hint"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zM11 8v6M8 11h6"/></svg></span>
                         </div>
-                        <p class="lc-mini-badge mt-2 uppercase">Browse plans</p>
-                        <p class="text-xs text-[#c9c4b4] mt-1">See what's included — full articles, daily updates, case laws, tools.</p>
+                        <p class="lc-mini-badge mt-2 uppercase">Unlock prompt</p>
+                        <p class="text-xs text-[#c9c4b4] mt-1">Tap "Yes, make payment" to see the Lifetime Access plan.</p>
                     </div>
                     <div class="lc-substep rounded-xl p-3">
                         <div class="lc-shot-frame w-full h-44 rounded-lg overflow-hidden">
-                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/Screenshot_20260823-181329_Chrome.png') }}" alt="Confirm selected plan" class="h-full w-full object-cover object-top">
+                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/onetime-3b-lifetime-plan.jpg') }}" alt="Lifetime Access plan, one-time payment of 2,999 rupees" class="h-full w-full object-cover" style="object-position:50% 16%;">
                             <span class="lc-zoom-hint"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zM11 8v6M8 11h6"/></svg></span>
                         </div>
                         <p class="lc-mini-badge mt-2 uppercase">Confirm your pick</p>
-                        <p class="text-xs text-[#c9c4b4] mt-1">Review the price and billing cycle, then tap "Start Reading" to proceed to payment.</p>
+                        <p class="text-xs text-[#c9c4b4] mt-1">Review the ₹2,999 one-time price — no renewals — then tap "Get Lifetime Access".</p>
                     </div>
                 </div>
             </div>
@@ -368,14 +382,14 @@
                     <span class="lc-stage-num">4</span>
                     <div>
                         <p class="lc-stage-title">Payment Process</p>
-                        <p class="lc-stage-sub">Secure checkout, powered by Razorpay UPI Autopay</p>
+                        <p class="lc-stage-sub">Secure one-time checkout, powered by Razorpay</p>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <div class="lc-grid-5">
                     <div class="lc-substep rounded-xl p-3">
                         <div class="lc-shot-frame w-full h-40 rounded-lg overflow-hidden">
-                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/IMG_2165.PNG') }}" alt="Secure checkout begins" class="h-full w-full object-cover object-top">
+                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/onetime-4a-checkout-opens.jpg') }}" alt="Secure checkout begins" class="h-full w-full object-cover object-top">
                             <span class="lc-zoom-hint"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zM11 8v6M8 11h6"/></svg></span>
                         </div>
                         <p class="lc-mini-badge mt-2 uppercase">4a · Checkout opens</p>
@@ -383,43 +397,35 @@
                     </div>
                     <div class="lc-substep rounded-xl p-3">
                         <div class="lc-shot-frame w-full h-40 rounded-lg overflow-hidden">
-                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/IMG_2170.PNG') }}" alt="Choose a payment method" class="h-full w-full object-cover object-top">
+                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/onetime-4b-quick-pay.jpg') }}" alt="Pay 2,999 rupees with Google Pay" class="h-full w-full object-contain">
                             <span class="lc-zoom-hint"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zM11 8v6M8 11h6"/></svg></span>
                         </div>
-                        <p class="lc-mini-badge mt-2 uppercase">4b · Pick method</p>
-                        <p class="text-xs text-[#c9c4b4] mt-1">UPI, Cards, or Net Banking eMandate.</p>
+                        <p class="lc-mini-badge mt-2 uppercase">4b · Quick pay</p>
+                        <p class="text-xs text-[#c9c4b4] mt-1">Your UPI app (e.g. Google Pay) is pre-selected. Tap "Pay", or "More Options" to choose another method.</p>
                     </div>
                     <div class="lc-substep rounded-xl p-3">
                         <div class="lc-shot-frame w-full h-40 rounded-lg overflow-hidden">
-                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/IMG_2167.PNG') }}" alt="Review autopay details" class="h-full w-full object-cover object-top">
+                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/onetime-4c-more-options.jpg') }}" alt="Choose a payment method" class="h-full w-full object-cover object-top">
                             <span class="lc-zoom-hint"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zM11 8v6M8 11h6"/></svg></span>
                         </div>
-                        <p class="lc-mini-badge mt-2 uppercase">4c · Review autopay</p>
-                        <p class="text-xs text-[#c9c4b4] mt-1">Amount, frequency &amp; validity shown clearly.</p>
+                        <p class="lc-mini-badge mt-2 uppercase">4c · Pick method</p>
+                        <p class="text-xs text-[#c9c4b4] mt-1">UPI apps, Cards, EMI, Netbanking or Wallets — whichever you prefer.</p>
                     </div>
                     <div class="lc-substep rounded-xl p-3">
                         <div class="lc-shot-frame w-full h-40 rounded-lg overflow-hidden">
-                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/IMG_2168.PNG') }}" alt="Choose bank account" class="h-full w-full object-cover object-top">
+                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/onetime-4d-upi-pin.jpg') }}" alt="Enter UPI PIN to approve payment" class="h-full w-full object-cover object-top">
                             <span class="lc-zoom-hint"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zM11 8v6M8 11h6"/></svg></span>
                         </div>
-                        <p class="lc-mini-badge mt-2 uppercase">4d · Choose account</p>
-                        <p class="text-xs text-[#c9c4b4] mt-1">Select the UPI-linked bank account to pay from.</p>
+                        <p class="lc-mini-badge mt-2 uppercase">4d · Enter UPI PIN</p>
+                        <p class="text-xs text-[#c9c4b4] mt-1">Approve ₹2,999 with your UPI PIN. It's a single payment — nothing recurs.</p>
                     </div>
                     <div class="lc-substep rounded-xl p-3">
                         <div class="lc-shot-frame w-full h-40 rounded-lg overflow-hidden">
-                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/IMG_2171.PNG') }}" alt="Autopay mandate confirmation" class="h-full w-full object-cover object-top">
+                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/onetime-4e-confirming.jpg') }}" alt="Confirming payment" class="h-full w-full object-cover object-top">
                             <span class="lc-zoom-hint"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zM11 8v6M8 11h6"/></svg></span>
                         </div>
-                        <p class="lc-mini-badge mt-2 uppercase">4e · Confirm mandate</p>
-                        <p class="text-xs text-[#c9c4b4] mt-1">Final review of the recurring mandate details.</p>
-                    </div>
-                    <div class="lc-substep rounded-xl p-3">
-                        <div class="lc-shot-frame w-full h-40 rounded-lg overflow-hidden">
-                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/IMG_2172.PNG') }}" alt="Approve and set up autopay" class="h-full w-full object-cover object-top">
-                            <span class="lc-zoom-hint"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zM11 8v6M8 11h6"/></svg></span>
-                        </div>
-                        <p class="lc-mini-badge mt-2 uppercase">4f · Approve &amp; pay</p>
-                        <p class="text-xs text-[#c9c4b4] mt-1">Tap "Set up Autopay" to authorize the payment.</p>
+                        <p class="lc-mini-badge mt-2 uppercase">4e · Confirming</p>
+                        <p class="text-xs text-[#c9c4b4] mt-1">Razorpay confirms your payment in a few seconds — keep the window open.</p>
                     </div>
                 </div>
             </div>
@@ -432,7 +438,7 @@
                     <span class="lc-stage-num">5</span>
                     <div>
                         <p class="lc-stage-title">Success</p>
-                        <p class="lc-stage-sub">Instant activation, instant access</p>
+                        <p class="lc-stage-sub">Instant activation, lifetime access</p>
                     </div>
                 </div>
 
@@ -447,17 +453,17 @@
                     </div>
                     <div class="lc-substep rounded-xl p-3">
                         <div class="lc-shot-frame w-full h-44 rounded-lg overflow-hidden">
-                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/Screenshot_20260823-181343_Chrome.png') }}" alt="Already have an active plan" class="h-full w-full object-cover object-top">
+                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/onetime-5b-app-refresh.jpg') }}" alt="Lawcription app, I already have access refresh button" class="h-full w-full object-cover" style="object-position:50% 0%;">
                             <span class="lc-zoom-hint"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zM11 8v6M8 11h6"/></svg></span>
                         </div>
-                        <p class="lc-mini-badge mt-2 uppercase">Already subscribed?</p>
-                        <p class="text-xs text-[#c9c4b4] mt-1">We'll show your active plan and its renewal date — no double charges.</p>
+                        <p class="lc-mini-badge mt-2 uppercase">Unlock in the app</p>
+                        <p class="text-xs text-[#c9c4b4] mt-1">Back in the app, tap "I already have access · Refresh". Access is linked to your mobile number.</p>
                     </div>
                 </div>
             </div>
 
             <div class="lc-stage-connector"><span class="lc-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0908" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg></span></div>
-            
+
             {{-- ============ STAGE 6 — RETURN TO APP ============ --}}
             <div class="lc-stage p-5" style="--stage-accent:#6ad1a8; --stage-accent-glow:rgba(106,209,168,.5); --stage-border:rgba(106,209,168,.35); --stage-glow:rgba(106,209,168,.12);">
                 <div class="lc-stage-head mb-4">
@@ -497,113 +503,82 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
 
-                {{-- UPI --}}
                 <div class="lc-substep rounded-xl p-4" style="--stage-accent:#c9a84c;">
                     <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#6fa882]/10 text-lg mb-3">📱</div>
-                    <p class="text-sm font-semibold text-[#f5f0e1]">UPI Autopay</p>
+                    <p class="text-sm font-semibold text-[#f5f0e1]">UPI</p>
                     <p class="text-xs text-[#9a9384] mt-1 leading-relaxed">
-                        Approve once in your UPI app. Fastest activation — usually instant.
+                        Google Pay, PhonePe, Paytm, BHIM or any UPI app. Approve with your UPI PIN.
                     </p>
                 </div>
 
-                {{-- Debit Card --}}
                 <div class="lc-substep rounded-xl p-4" style="--stage-accent:#c9a84c;">
                     <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#6fa882]/10 text-lg mb-3">💳</div>
-                    <p class="text-sm font-semibold text-[#f5f0e1]">Debit Card</p>
+                    <p class="text-sm font-semibold text-[#f5f0e1]">Cards &amp; EMI</p>
                     <p class="text-xs text-[#9a9384] mt-1 leading-relaxed">
-                        Enter your card once. Auto-renews securely each cycle.
+                        Credit or debit cards, plus EMI options where your card or bank offers them.
                     </p>
                 </div>
 
-                {{-- eMandate --}}
                 <div class="lc-substep rounded-xl p-4" style="--stage-accent:#c9a84c;">
                     <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#6fa882]/10 text-lg mb-3">🏦</div>
-                    <p class="text-sm font-semibold text-[#f5f0e1]">Net Banking</p>
+                    <p class="text-sm font-semibold text-[#f5f0e1]">Netbanking &amp; Wallets</p>
                     <p class="text-xs text-[#9a9384] mt-1 leading-relaxed">
-                        Authorize via your bank's portal. Activation may take up to 48 hrs.
+                        Pay through your bank's portal or a supported wallet.
                     </p>
                 </div>
 
             </div>
         </div>
 
-        {{-- Recurring Billing & Refund Details --}}
+        {{-- One-time payment details --}}
         <div class="px-6 sm:px-10 py-6 border-t border-white/5 space-y-6">
 
             <div>
-                <p class="text-[11px] font-bold tracking-[2px] uppercase text-[#9a9384] mb-1">Subscription &amp; billing details</p>
+                <p class="text-[11px] font-bold tracking-[2px] uppercase text-[#9a9384] mb-1">One-time payment details</p>
                 <p class="text-xs text-[#7d7768] leading-relaxed max-w-xl">
-                    Here's exactly how your plan renews, when your bank account gets debited, and when your
-                    portal access actually unlocks — for every billing cycle and every payment method.
+                    Here's exactly what you pay, what you get, and when your portal access unlocks.
                 </p>
             </div>
 
-            {{-- Recurring cycles --}}
             <div>
-                <p class="lc-mini-badge text-[10px] uppercase mb-3" style="--stage-accent:#c9a84c;">How recurring billing works</p>
+                <p class="lc-mini-badge text-[10px] uppercase mb-3" style="--stage-accent:#c9a84c;">What you get</p>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
 
                     <div class="lc-substep rounded-xl p-4" style="--stage-accent:#c9a84c;">
-                        <p class="text-sm font-semibold text-[#f5f0e1]">Monthly Plan</p>
+                        <p class="text-sm font-semibold text-[#f5f0e1]">Pay once</p>
                         <p class="text-xs text-[#9a9384] mt-1 leading-relaxed">
-                            Auto-debits every 30 days from the date you subscribed. Your mandate stays active until
-                            you cancel — each cycle renews automatically, no manual repayment needed.
+                            ₹2,999, charged a single time. No subscription, no autopay mandate and no renewals.
                         </p>
                     </div>
 
                     <div class="lc-substep rounded-xl p-4" style="--stage-accent:#c9a84c;">
-                        <p class="text-sm font-semibold text-[#f5f0e1]">Half-Yearly Plan</p>
+                        <p class="text-sm font-semibold text-[#f5f0e1]">Lifetime access</p>
                         <p class="text-xs text-[#9a9384] mt-1 leading-relaxed">
-                            Auto-debits once every 6 months on your subscription anniversary date. One mandate
-                            covers all renewals until cancelled — you're reminded before each debit.
+                            Your premium access doesn't expire, so there are no renewal dates to track and no future debits.
                         </p>
                     </div>
 
                     <div class="lc-substep rounded-xl p-4" style="--stage-accent:#c9a84c;">
-                        <p class="text-sm font-semibold text-[#f5f0e1]">Annual Plan</p>
+                        <p class="text-sm font-semibold text-[#f5f0e1]">Linked to your number</p>
                         <p class="text-xs text-[#9a9384] mt-1 leading-relaxed">
-                            Auto-debits once every 12 months. Best value, least frequent renewals — the mandate
-                            silently renews access each year until you choose to cancel.
+                            Access is tied to the mobile number you signed in with. Use the same number in the Lawcription app.
                         </p>
                     </div>
 
                 </div>
-                <p class="text-[11px] text-[#7d7768] mt-3 leading-relaxed">
-                    In every case, the auto-debit is powered by the <span class="text-[#c9b98a]">Autopay mandate</span>
-                    you approved during checkout — Razorpay triggers the charge automatically on your renewal date,
-                    and your plan validity extends the moment it succeeds.
-                </p>
             </div>
 
-            {{-- Activation timing comparison --}}
             <div>
-                <p class="lc-mini-badge text-[10px] uppercase mb-3" style="--stage-accent:#6fa882;">When your payment method unlocks access</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-
-                    <div class="lc-substep rounded-xl p-4" style="--stage-accent:#6fa882;">
-                        <div class="flex items-center gap-2">
-                            <span class="lc-tag lc-tag-success inline-block rounded-full px-2.5 py-1 font-bold uppercase">Instant</span>
-                            <p class="text-sm font-semibold text-[#f5f0e1]">UPI, Credit &amp; Debit Card</p>
-                        </div>
-                        <p class="text-xs text-[#9a9384] mt-2 leading-relaxed">
-                            Both the debit and your portal unlock happen the moment you approve payment — UPI and
-                            Cards settle in real time, so there's nothing to wait for.
-                        </p>
+                <p class="lc-mini-badge text-[10px] uppercase mb-3" style="--stage-accent:#6fa882;">When your payment unlocks access</p>
+                <div class="lc-substep rounded-xl p-4" style="--stage-accent:#6fa882;">
+                    <div class="flex items-center gap-2">
+                        <span class="lc-tag lc-tag-success inline-block rounded-full px-2.5 py-1 font-bold uppercase">Instant</span>
+                        <p class="text-sm font-semibold text-[#f5f0e1]">UPI, Cards, Netbanking &amp; Wallets</p>
                     </div>
-
-                    <div class="lc-substep rounded-xl p-4" style="--stage-accent:#7aa7ff;">
-                        <div class="flex items-center gap-2">
-                            <span class="lc-tag lc-tag-account inline-block rounded-full px-2.5 py-1 font-bold uppercase">3–4 working days</span>
-                            <p class="text-sm font-semibold text-[#f5f0e1]">Net Banking (eMandate)</p>
-                        </div>
-                        <p class="text-xs text-[#9a9384] mt-2 leading-relaxed">
-                            eMandate goes through your bank's NACH registration process, which banks take
-                            3–4 working days to confirm — so both the actual debit and your portal access unlock
-                            only once that confirmation comes back. This delay is on the banking network's side,
-                            not ours.
-                        </p>
-                    </div>
-
+                    <p class="text-xs text-[#9a9384] mt-2 leading-relaxed">
+                        Access unlocks as soon as Razorpay confirms your payment, usually within seconds. If the app
+                        still shows a module as locked, tap <span class="text-[#c9b98a]">"I already have access · Refresh"</span>.
+                    </p>
                 </div>
             </div>
 
@@ -630,6 +605,7 @@
     </div>
 </div>
 
+
 {{-- ===== Fullscreen Lightbox (click any screenshot to view full size) ===== --}}
 <div id="lcLightbox" class="lc-lightbox" tabindex="-1"
      onclick="this.classList.remove('is-open');document.body.style.overflow='';"
@@ -644,3 +620,4 @@
     <img id="lcLightboxImg" src="" alt="" class="lc-lightbox-img" onclick="event.stopPropagation()">
     <p id="lcLightboxCaption" class="lc-lightbox-caption"></p>
 </div>
+
