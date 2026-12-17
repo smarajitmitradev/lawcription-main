@@ -10,6 +10,7 @@
         font-size: var(--base-size);
         box-sizing: border-box;
     }
+    
 </style>
 
 @section('content')
@@ -373,6 +374,7 @@
     color: #1a1405;
     border: 1px solid var(--gold);
     box-shadow: 0 10px 30px rgba(201,168,76,.25);
+    font-weight: bold;
 }
 .home-html .pay-btn-yes:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(201,168,76,.4); }
 .home-html .pay-btn-no {
@@ -662,6 +664,19 @@
     color: #ffb300 !important;
     opacity: 1 !important;
 }
+.light-weight-nxt{
+font-size:1.2rem;
+color:var(--muted2);
+line-height:1.8;
+max-width:480px;
+    }
+@media screen and (max-width: 768px) {
+    .light-weight-nxt {
+    color: #f6bb0f;
+    font-weight:900;
+   
+}
+}    
     </style>
 
 <div class="pay-overlay" id="payOverlay" role="dialog" aria-modal="true" aria-labelledby="payTitle">
@@ -690,7 +705,7 @@
         </p>
         <div class="pay-actions">
             <button type="button" class="pay-btn pay-btn-no" id="payNo">No, thanks</button>
-            <a href="{{ url('/subscription') }}#plans" class="pay-btn pay-btn-yes" id="payYes">Yes, make payment</a>
+            <a href="{{ url('/subscription') }}#plans" class="pay-btn pay-btn-yes" id="payYes"><b>Yes, make payment</b></a>
         </div>
     </div>
 </div>
@@ -716,7 +731,7 @@
                 </div>
 
                 <div class="intro-block-content">
-                    <p class="intro-block-content__text light-serif" style="font-size:1.2rem;color:var(--muted2);line-height:1.8;max-width:480px;">
+                    <p class="light-weight-nxt intro-block-content__text light-serif"  style="">
                         Empowering healthcare professionals with trusted medico-legal knowledge,
                         real-time legal updates, practical guidance, and compliance tools for safer
                         medical practice.
