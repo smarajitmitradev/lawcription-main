@@ -461,6 +461,7 @@
                     </div>
                 </div>
             </div>
+            
 
             <div class="lc-stage-connector"><span class="lc-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0908" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg></span></div>
 
