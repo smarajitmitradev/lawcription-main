@@ -757,7 +757,7 @@ max-width:480px;
                         <li><a href="https://www.facebook.com/share/18mwnRfGKA/" class="social-ico"><i class="fa-brands fa-facebook-f"></i></a></li>
                         <li><a href="https://www.instagram.com/?hl=en" class="social-ico"><i class="fa-brands fa-instagram"></i></a></li>
                         <li><a href="https://youtube.com/@lawcription?si=Aun5hYcxtEff-GGc" class="social-ico" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></li>
-                        <li><a href="https://x.com/?lang=en" class="social-ico"><i class="fa-brands fa-twitter"></i></a></li>
+                        <li><a href="https://x.com/?lang=en" class="social-ico"><i class="fa-brands fa-x-twitter"></i></a></li>
                     </ul>
                 </div>
             </div>
