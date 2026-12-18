@@ -338,7 +338,12 @@
     document.querySelectorAll('.pill-chip').forEach(function(el){ el.classList.toggle('active', +el.dataset.idx === i); });
     document.querySelectorAll('.panel').forEach(function(el){ el.classList.toggle('active', el.id === 'panel-'+i); });
     var activePill = document.querySelector('.pill-chip.active');
-    if (activePill) activePill.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+    if (activePill) {
+      var stripRect = pillStrip.getBoundingClientRect();
+      var pillRect  = activePill.getBoundingClientRect();
+      var target = pillStrip.scrollLeft + (pillRect.left - stripRect.left) - (stripRect.width - pillRect.width) / 2;
+      pillStrip.scrollTo({ left: target, behavior: 'smooth' });
+    }
   }
 })();
 </script>
