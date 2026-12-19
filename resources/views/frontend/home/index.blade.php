@@ -705,7 +705,7 @@ max-width:480px;
         </p>
         <div class="pay-actions">
             <button type="button" class="pay-btn pay-btn-no" id="payNo">No, thanks</button>
-            <a href="{{ url('/subscription') }}#plans" class="pay-btn pay-btn-yes" id="payYes"><b>Yes, make payment</b></a>
+            <a href="{{ url('/subscription') }}#plans" class="pay-btn pay-btn-yes" id="payYes"><b style="color: #000;">Yes, make payment</b></a>
         </div>
     </div>
 </div>
