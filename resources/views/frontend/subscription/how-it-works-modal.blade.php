@@ -333,7 +333,7 @@
                     </div>
                     <div class="lc-substep rounded-xl p-3">
                         <div class="lc-shot-frame w-full h-44 rounded-lg overflow-hidden">
-                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/Screenshot_20260823-181305_Chrome.png') }}" alt="Login successful" class="h-full w-full object-cover object-top">
+                            <img onclick="var lb=document.getElementById('lcLightbox');var im=document.getElementById('lcLightboxImg');var cp=document.getElementById('lcLightboxCaption');im.src=this.src;im.alt=this.alt;cp.textContent=this.alt;lb.classList.add('is-open');document.body.style.overflow='hidden';lb.focus();" src="{{ asset('frontend/flow/Screenshot_20260823-181305_Chrome_1.png') }}" alt="Login successful" class="h-full w-full object-cover object-top">
                             <span class="lc-zoom-hint"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zM11 8v6M8 11h6"/></svg></span>
                         </div>
                         <p class="lc-mini-badge mt-2 uppercase">Login successful</p>

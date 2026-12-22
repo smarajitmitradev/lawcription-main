@@ -4,32 +4,73 @@
 <head>
 
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>Verify OTP</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+    .otp-box {
+        width: 60px;
+        height: 65px;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        color: white;
+        background: rgba(255, 255, 255, 0.08);
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        border-radius: 16px;
+        outline: none;
+        transition: .3s;
+        backdrop-filter: blur(10px);
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .otp-box:focus {
+        border-color: #22d3ee;
+        box-shadow: 0 0 20px rgba(34, 211, 238, .4);
+        transform: translateY(-2px);
+    }
+
+    /* ---------- Mobile responsive ---------- */
+
+    /* Boxes shrink to fit the row instead of overflowing */
+    .otp-box {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 60px;
+        width: auto;
+    }
+
+    @media (max-width: 480px) {
+        /* tighter card padding so 6 boxes fit */
+        div.p-8 { padding: 1.5rem; }
+        div.px-8 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        div.pb-8 { padding-bottom: 1.5rem; }
+
+        /* smaller gap between boxes */
+        .flex.justify-center.gap-3 { gap: 6px; }
+
         .otp-box {
-            width: 60px;
-            height: 65px;
-            text-align: center;
-            font-size: 28px;
-            font-weight: 700;
-            color: white;
-            background: rgba(255, 255, 255, 0.08);
-            border: 2px solid rgba(255, 255, 255, 0.15);
-            border-radius: 16px;
-            outline: none;
-            transition: .3s;
-            backdrop-filter: blur(10px);
+            height: clamp(46px, 13vw, 58px);
+            font-size: clamp(20px, 6vw, 26px);
+            border-radius: 12px;
         }
 
-        .otp-box:focus {
-            border-color: #22d3ee;
-            box-shadow: 0 0 20px rgba(34, 211, 238, .4);
-            transform: translateY(-2px);
-        }
-    </style>
+        /* smaller icon and heading */
+        div.w-20.h-20 { width: 4rem; height: 4rem; }
+        h2.text-4xl { font-size: 1.75rem; line-height: 2.25rem; margin-top: 1rem; }
+
+        /* button */
+        button.py-4 { padding-top: .85rem; padding-bottom: .85rem; font-size: 1rem; }
+        button.mt-8 { margin-top: 1.5rem; }
+    }
+
+    @media (max-width: 360px) {
+        .otp-box { border-width: 1.5px; font-size: 20px; }
+    }
+</style>
 
 </head>
 
