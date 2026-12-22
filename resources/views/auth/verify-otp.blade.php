@@ -8,6 +8,7 @@
 
     <title>Verify OTP</title>
 
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
     .otp-box {
