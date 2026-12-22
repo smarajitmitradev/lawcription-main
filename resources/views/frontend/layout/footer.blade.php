@@ -241,7 +241,7 @@
             </a>
           </li>
           <li>
-            <a class="lc-social-ico" href="https://www.instagram.com/">
+            <a class="lc-social-ico" href="https://www.instagram.com/lawcription?evlk=b2J5N3d0dnc2OGlo">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
                 <path d="M11.999,7.377c-2.554,0-4.623,2.07-4.623,4.623c0,2.554,2.069,4.624,4.623,4.624c2.552,0,4.623-2.07,4.623-4.624 C16.622,9.447,14.551,7.377,11.999,7.377L11.999,7.377z M11.999,15.004c-1.659,0-3.004-1.345-3.004-3.003 c0-1.659,1.345-3.003,3.004-3.003s3.002,1.344,3.002,3.003C15.001,13.659,13.658,15.004,11.999,15.004L11.999,15.004z"></path>
                 <circle cx="16.806" cy="7.207" r="1.078"></circle>
@@ -260,7 +260,7 @@
             </a>
           </li>
           <li>
-            <a class="lc-social-ico" href="https://x.com/">
+            <a class="lc-social-ico" href="https://x.com/Lawcription">
               <!-- Font Awesome Free 6.7.2, CC BY 4.0, fontawesome.com/license/free -->
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512">
                 <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/>
