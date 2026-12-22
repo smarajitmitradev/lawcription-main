@@ -8,7 +8,7 @@
 
     <title>Verify OTP</title>
 
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
     .otp-box {
@@ -37,6 +37,7 @@
     /* ---------- Mobile responsive ---------- */
 
     /* Boxes shrink to fit the row instead of overflowing */
+    
     .otp-box {
         flex: 1 1 0;
         min-width: 0;
